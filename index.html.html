@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel analítico do Deputado Federal Reginaldo Veras (PV/DF): trajetória, desempenho eleitoral por Região Administrativa, eixos de atuação e estratégia 2026.">
+  <meta name="author" content="QG de Campanha · Reginaldo Veras">
+  <title>Painel Analítico · Reginaldo Veras · DF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <style>
+  /* =========================================================
+     TOKENS — DARK PREMIUM (BI). Verde/azul da marca em versão
+     luminosa sobre fundo escuro profundo.
+     ========================================================= */
+  :root{
+    --verde:#34d399;
+    --verde-esc:#10b981;
+    --verde-claro:#6ee7b7;
+    --azul:#0f1c33;        /* navy profundo (superfícies de contraste) */
+    --azul-med:#3b82f6;    /* azul de acento */
+    --azul-claro:#7cb2ff;  /* azul claro (texto de acento) */
+    --amarelo:#fbbf24;
+    --bg:#070d18;          /* fundo da página */
+    --bg-2:#0b1424;        /* fundo alternativo */
+    --card:#0f1a2e;        /* superfície de card */
+    --card-2:#14213a;      /* superfície elevada */
+    --texto:#e8eef7;       /* texto principal claro */
+    --texto-sub:#93a4c0;   /* texto secundário */
+    --borda:#22304d;       /* bordas sutis */
+    --sombra:0 12px 34px rgba(0,0,0,.5);
+    --sombra-hover:0 18px 48px rgba(0,0,0,.62);
+    --glow:0 0 0 1px rgba(52,211,153,.35), 0 0 26px rgba(52,211,153,.22);
+  }
+  html{scroll-behavior:smooth}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  a{color:var(--azul-med)}
+  :focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+  /* =========================================================
+     HEADER / HERO — identidade, foto e posicionamento
+     ========================================================= */
+  .hero{
+    background:linear-gradient(125deg,var(--azul) 0%,var(--azul-med) 45%,var(--verde-esc) 100%);
+    color:#fff;padding:48px 0 120px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-80px;top:-60px;width:420px;height:420px;
+    background:radial-gradient(circle,rgba(60,181,107,.35),transparent 65%);border-radius:50%;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .hero-grid{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+  .hero-text{flex:1;min-width:0}
+  .badge-part{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:30px;
+    font-size:13px;font-weight:600;letter-spacing:.3px;backdrop-filter:blur(4px);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--verde-claro);box-shadow:0 0 0 4px rgba(60,181,107,.3)}
+  .hero h1{font-size:44px;font-weight:800;margin:18px 0 6px;letter-spacing:-1px;line-height:1.05}
+  .hero .sub{font-size:19px;font-weight:400;opacity:.9;max-width:640px}
+  .hero .tagline{margin-top:14px;font-size:16px;font-weight:700;color:var(--verde-claro);max-width:600px}
+  /* Citação semântica: figure > blockquote + figcaption */
+  .hero-quote{margin-top:20px;border-left:3px solid var(--verde-claro);padding-left:14px;max-width:560px}
+  .hero-quote blockquote{font-style:italic;font-size:16px;opacity:.95}
+  .hero-quote figcaption{font-size:13px;opacity:.75;margin-top:4px}
+  /* Foto: figure semântica com imagem local (sem base64) */
+  .hero-photo{flex-shrink:0;align-self:flex-end;margin:0}
+  .hero-photo img{display:block;height:380px;width:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.35))}
+
+  /* =========================================================
+     NAV KPIs — módulo de indicadores eleitorais (cards)
+     ========================================================= */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-78px;position:relative;z-index:5}
+  .kpi{
+    background:var(--card);border-radius:16px;padding:22px 20px;box-shadow:var(--sombra);
+    border-top:4px solid var(--verde);transition:.25s;
+  }
+  .kpi:nth-child(2){border-top-color:var(--azul-med)}
+  .kpi:nth-child(3){border-top-color:var(--verde)}
+  .kpi:nth-child(4){border-top-color:var(--azul-med)}
+  .kpi:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+  .kpi .num{font-size:34px;font-weight:800;color:var(--azul);letter-spacing:-1px;line-height:1}
+  .kpi .lbl{font-size:13px;color:var(--texto-sub);margin-top:8px;font-weight:600}
+  .kpi .tag{font-size:11px;color:var(--verde);font-weight:700;margin-top:4px}
+
+  /* =========================================================
+     SECTIONS — corpo analítico
+     ========================================================= */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sec-head .mark{width:6px;height:30px;background:var(--verde);border-radius:4px}
+  .sec-head.blue .mark{background:var(--azul-med)}
+  h2{font-size:26px;font-weight:800;color:var(--azul);letter-spacing:-.5px}
+  .sec-desc{color:var(--texto-sub);font-size:15px;margin:0 0 22px 18px;max-width:780px}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border-radius:16px;padding:24px;box-shadow:var(--sombra);border:1px solid var(--borda)}
+  .card h3{font-size:16px;color:var(--azul);margin-bottom:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card h3 .ic{width:26px;height:26px;border-radius:8px;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+  .card.blue h3 .ic{background:var(--azul-med)}
+  .chart-box{position:relative;height:300px}
+  .chart-box.tall{height:340px}
+
+  /* Perfil — lista de definição semântica */
+  .profile{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .profile div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--borda);font-size:14px}
+  .profile dt{color:var(--texto-sub);font-weight:600}
+  .profile dd{color:var(--texto);font-weight:700;text-align:right}
+
+  /* Tabelas */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  caption{text-align:left;font-size:13px;color:var(--texto-sub);padding-bottom:10px}
+  th{background:var(--azul);color:#fff;padding:12px 14px;text-align:left;font-weight:600;font-size:13px}
+  th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0;text-align:right}
+  td{padding:12px 14px;border-bottom:1px solid var(--borda)}
+  td:last-child{text-align:right;font-weight:700}
+  tbody tr:hover{background:#f0f6f2}
+  tbody tr.on{background:#e8f5ee}
+  tbody tr:last-child td{border-bottom:none}
+  .pen-bar{display:inline-block;height:8px;background:var(--verde);border-radius:4px;vertical-align:middle;margin-right:8px}
+  tfoot td{font-weight:800;color:var(--azul);border-top:2px solid var(--azul);background:#eef4f0}
+
+  /* Filtro por Região Administrativa (RA) */
+  .ra-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .ra-btn{
+    border:1.5px solid var(--borda);background:#fff;color:var(--azul);cursor:pointer;
+    padding:8px 15px;border-radius:30px;font-size:13px;font-weight:700;transition:.18s;font-family:inherit;
+  }
+  .ra-btn:hover{border-color:var(--verde-claro)}
+  .ra-btn[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+  .ra-readout{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--borda)}
+  .ra-readout .r{min-width:120px}
+  .ra-readout .rv{font-size:24px;font-weight:800;color:var(--verde)}
+  .ra-readout .rl{font-size:12px;color:var(--texto-sub);font-weight:600}
+
+  /* Controles de BI — segmented controls, reset e status de filtro */
+  .ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+  .seg-lbl{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--texto-sub)}
+  .seg{display:inline-flex;background:#eef2ef;border-radius:30px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;cursor:pointer;font-family:inherit;font-weight:700;font-size:12.5px;color:var(--texto-sub);padding:7px 14px;border-radius:30px;transition:.15s}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--azul);box-shadow:var(--sombra)}
+  .reset-btn{margin-left:auto;border:1.5px solid var(--borda);background:#fff;color:#c0392b;font-weight:700;font-size:12.5px;border-radius:30px;padding:8px 15px;cursor:pointer;font-family:inherit}
+  .reset-btn:hover{border-color:#c0392b}
+  .filter-status{display:none;align-items:center;gap:12px;background:#e8f5ee;border:1px solid var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:13px;padding:10px 16px;border-radius:12px;margin-bottom:16px}
+  .filter-status.on{display:flex}
+  .filter-status .clear{cursor:pointer;background:var(--verde);color:#fff;border:0;border-radius:20px;padding:4px 12px;font-weight:700;font-family:inherit;font-size:12px}
+  /* Elementos clicáveis (cross-filter) */
+  #chRA,#chReg{cursor:pointer}
+  tbody tr{cursor:pointer}
+  .kpi.filtered{outline:2px solid var(--verde);outline-offset:2px}
+
+  /* Sala de situação — evidência, linha ativa e reset (classes do QG) */
+  .in-evidence{
+    border:2px solid var(--verde) !important;
+    box-shadow:0 0 20px rgba(14,138,61,.35) !important;
+    transform:scale(1.01);
+    transition:all .3s ease;
+  }
+  tr.table-row-active{ background-color:#e8f5ee !important; font-weight:bold; }
+  .dimmed{ opacity:.4; transition:opacity .3s ease; }
+  .btn-reset{
+    background:var(--azul);color:#fff;border:none;padding:8px 16px;border-radius:20px;
+    cursor:pointer;font-weight:700;font-size:13px;transition:.2s;font-family:inherit;margin-left:auto;
+  }
+  .btn-reset:hover{ background:var(--azul-med); }
+  /* Copywriting / estratégia de conteúdo */
+  #copyOut h4,#respostaOut h4{font-size:15px;color:var(--azul);margin-bottom:6px}
+  #copyOut p,#respostaOut p{font-size:14px;color:var(--texto-sub);margin-bottom:10px}
+  .ang{background:#eef4f0;border-left:3px solid var(--verde);padding:10px 12px;border-radius:8px;font-size:13.5px;margin-bottom:8px}
+  .ang b{color:var(--verde-esc)}
+  .growth-pos{color:var(--verde);font-weight:800}
+  /* Badge de foco (modo sala de situação) */
+  .focus-badge{display:none;align-items:center;gap:7px;margin-left:12px;background:var(--verde);color:#fff;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:30px;vertical-align:middle}
+  .focus-badge.on{display:inline-flex;animation:pulseFoco 1.6s ease-in-out infinite}
+  .focus-badge .pd{width:8px;height:8px;border-radius:50%;background:#fff}
+  @keyframes pulseFoco{0%,100%{box-shadow:0 0 0 0 rgba(14,138,61,.55)}50%{box-shadow:0 0 0 9px rgba(14,138,61,0)}}
+
+  /* Listas */
+  .plist{list-style:none}
+  .plist li{padding:10px 0 10px 30px;position:relative;font-size:14.5px;border-bottom:1px solid var(--borda)}
+  .plist li:last-child{border-bottom:none}
+  .plist.pos li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--verde);font-weight:800;font-size:16px}
+  .plist.neg li::before{content:"!";position:absolute;left:2px;top:8px;color:#c0392b;font-weight:800;width:18px;height:18px;background:#fdece9;border-radius:50%;text-align:center;font-size:12px;line-height:18px}
+
+  .pill{display:inline-block;background:#e8f5ee;color:var(--verde-esc);padding:4px 11px;border-radius:20px;font-size:12.5px;font-weight:700;margin:3px 4px 3px 0}
+  .pill.blue{background:#e8f0f7;color:var(--azul)}
+  .note{font-size:12.5px;color:var(--texto-sub);font-style:italic;margin-top:10px}
+
+  .metric-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--borda)}
+  .metric-row:last-child{border-bottom:none}
+  .metric-row .mv{font-size:26px;font-weight:800;color:var(--verde);min-width:90px}
+  .metric-row .md{font-size:14px;color:var(--texto-sub)}
+
+  /* Medidor de disciplina */
+  .gauge-wrap{text-align:center}
+  .gauge-num{font-size:48px;font-weight:800;color:var(--azul);line-height:1;margin-top:-170px;position:relative}
+  .gauge-sub{color:var(--texto-sub);font-size:14px;margin-top:8px}
+
+  /* Linha do tempo */
+  .tl{position:relative;padding-left:6px;margin-top:6px}
+  .tl-item{display:flex;gap:18px;padding-bottom:22px;position:relative}
+  .tl-item:not(:last-child)::before{content:"";position:absolute;left:33px;top:34px;bottom:-6px;width:2px;background:var(--borda)}
+  .tl-year{min-width:66px;height:66px;border-radius:14px;background:var(--azul);color:#fff;display:grid;place-content:center;text-align:center;flex-shrink:0;font-weight:800;box-shadow:var(--sombra)}
+  .tl-year.g{background:var(--verde)}
+  .tl-year small{display:block;font-size:10px;font-weight:600;opacity:.85}
+  .tl-body h4{font-size:15.5px;color:var(--azul);margin-bottom:3px}
+  .tl-body p{font-size:13.5px;color:var(--texto-sub)}
+  .tl-body .v{color:var(--verde);font-weight:800}
+
+  /* Matriz SWOT (2x2) */
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .swot .card{border-top:4px solid var(--verde)}
+  .swot .card.w{border-top-color:#c0392b}
+  .swot .card.o{border-top-color:var(--azul-med)}
+  .swot .card.t{border-top-color:var(--amarelo)}
+  .swot h3 .q{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:.6}
+
+  .callout{background:linear-gradient(120deg,#0a3d62,#0e8a3d);color:#fff;border-radius:16px;padding:26px 28px;box-shadow:var(--sombra)}
+  .callout h3{color:#fff;font-size:17px;margin-bottom:8px}
+  .callout p{font-size:14.5px;opacity:.95}
+
+  /* =========================================================
+     MÓDULO 3 — PROJEÇÃO ELEITORAL 2026 & SWOT REATIVA
+     ========================================================= */
+  /* Card 1 — Simulador de Quociente Eleitoral */
+  .qe-list{margin:0}
+  .qe-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--borda);font-size:14px}
+  .qe-row:last-of-type{border-bottom:none}
+  .qe-row dt{color:var(--texto-sub);font-weight:600}
+  .qe-row .qv{font-weight:800;color:var(--azul);font-size:18px;white-space:nowrap}
+  .qe-result{background:#e8f5ee;border:1px solid var(--verde-claro);border-radius:12px;padding:13px 15px;margin-top:14px;font-weight:700;color:var(--verde-esc);font-size:14px;line-height:1.4}
+  .progress-wrap{margin-top:18px}
+  .progress-track{display:flex;height:30px;border-radius:16px;background:#eef2ef;overflow:hidden;border:1px solid var(--borda)}
+  .progress-fill{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden}
+  .progress-fill.veras{background:linear-gradient(90deg,var(--verde),var(--verde-claro))}
+  .progress-fill.nominata{background:repeating-linear-gradient(45deg,var(--azul-med),var(--azul-med) 9px,var(--azul-claro) 9px,var(--azul-claro) 18px)}
+  .progress-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--texto-sub);margin-top:6px;font-weight:700}
+  .progress-legend{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;font-size:12.5px}
+  .progress-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--texto-sub);font-weight:600}
+  .lg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+  /* Card 2 — Matriz SWOT dinâmica */
+  .swot-context{display:inline-block;background:#e8f0f7;color:var(--azul);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:20px}
+  .swot-dyn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .swot-dyn .quad{border:1px solid var(--borda);border-radius:12px;padding:13px 14px;border-top:4px solid var(--verde);background:#fff}
+  .swot-dyn .quad.q-o{border-top-color:var(--amarelo)}
+  .swot-dyn .quad.q-w{border-top-color:#e67e22}
+  .swot-dyn .quad.q-t{border-top-color:#c0392b}
+  .swot-dyn .quad h4{font-size:13px;color:var(--azul);margin-bottom:8px;display:flex;align-items:center;gap:7px;font-weight:800}
+  .swot-dyn .quad .bdg{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+  .swot-dyn ul{list-style:none}
+  .swot-dyn li{font-size:12.6px;padding:6px 0 6px 15px;position:relative;color:var(--texto);border-bottom:1px solid var(--borda);line-height:1.4}
+  .swot-dyn li:last-child{border-bottom:none}
+  .swot-dyn li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--texto-sub);opacity:.55}
+  /* Card 3 — Radar de perfis concorrentes */
+  .comp-profile{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--borda);font-size:13px}
+  .comp-profile:last-of-type{border-bottom:none}
+  .comp-ico{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+  .comp-profile strong{color:var(--azul)}
+  .comp-read{margin-top:12px;font-size:12.8px;color:var(--texto-sub);background:#f0f6f2;border-left:3px solid var(--azul-med);padding:10px 12px;border-radius:8px;line-height:1.45}
+
+  /* =========================================================
+     GERADOR DE BRIEFINGS — botão de destaque + modal
+     ========================================================= */
+  .btn-briefing{
+    background:var(--verde);color:#fff;border:none;padding:8px 18px;border-radius:20px;
+    cursor:pointer;font-weight:700;font-size:13px;transition:.2s;font-family:inherit;
+    box-shadow:0 4px 12px rgba(14,138,61,.2);
+  }
+  .btn-briefing:hover{background:var(--verde-esc);transform:translateY(-2px)}
+  .modal-overlay{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(10,61,98,.75);backdrop-filter:blur(4px);
+    display:flex;justify-content:center;align-items:center;z-index:9999;padding:20px;
+  }
+  .modal-content{
+    background:#fff;padding:28px;border-radius:16px;max-width:600px;width:90%;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  .modal-content h3{color:var(--azul);font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .modal-sub{font-size:12.5px;color:var(--texto-sub)}
+  .briefing-box{
+    background:#f4f7f5;border:1px solid var(--borda);padding:16px;border-radius:10px;
+    font-family:'Courier New',monospace;font-size:13px;white-space:pre-wrap;line-height:1.5;
+    max-height:350px;overflow-y:auto;margin:16px 0;color:var(--texto);
+  }
+  .modal-foot{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+  .btn-action-primary{
+    background:var(--verde);color:#fff;border:none;padding:10px 20px;border-radius:22px;
+    font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s;
+    box-shadow:0 4px 12px rgba(14,138,61,.25);
+  }
+  .btn-action-primary:hover{background:var(--verde-esc)}
+  .btn-action-primary.copied{background:#16b34a;box-shadow:0 0 0 4px rgba(22,179,74,.28);transform:scale(1.02)}
+  .btn-action-secondary{
+    background:#fff;color:var(--azul);border:1.5px solid var(--borda);padding:10px 18px;border-radius:22px;
+    font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .btn-action-secondary:hover{border-color:var(--azul-med)}
+
+  /* =========================================================
+     PASSO 3 — INJEÇÃO DE DADOS REAIS & CONFIGURAÇÃO (admin)
+     ========================================================= */
+  .btn-admin{
+    background:var(--azul-med);color:#fff;border:1px solid var(--azul-claro);padding:8px 16px;border-radius:20px;
+    cursor:pointer;font-weight:600;font-size:13px;transition:.2s;font-family:inherit;
+  }
+  .btn-admin:hover{background:var(--azul)}
+  .json-textarea{
+    width:100%;height:220px;background:#1e293b;color:#38bdf8;font-family:'Courier New',monospace;font-size:12px;
+    padding:12px;border-radius:8px;border:1px solid var(--borda);resize:vertical;line-height:1.5;
+  }
+  .btn-action-warning{
+    background:#dc2626;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600;
+    font-family:inherit;font-size:13.5px;transition:.2s;
+  }
+  .btn-action-warning:hover{background:#b91c1c}
+  .admin-status{font-size:12.5px;font-weight:700;margin:10px 0 2px;min-height:16px}
+  .admin-status.ok{color:var(--verde)}
+  .admin-status.err{color:#dc2626}
+  .admin-help{font-size:12px;color:var(--texto-sub);margin-top:8px;line-height:1.5}
+
+  /* =========================================================
+     FOOTER — fontes oficiais e créditos
+     ========================================================= */
+  footer{background:var(--azul);color:#fff;margin-top:50px;padding:34px 0}
+  .brand{font-weight:800;font-size:18px}
+  .fnote{font-size:13px;opacity:.8;max-width:720px;margin-top:6px}
+  .srcs{font-size:12px;opacity:.7;margin-top:14px;line-height:1.7}
+
+  /* =========================================================
+     RESPONSIVO
+     ========================================================= */
+  /* ===== TABLET ===== */
+  @media(max-width:1080px){
+    .grid-3{grid-template-columns:1fr 1fr}
+  }
+  /* ===== MOBILE (largo) ===== */
+  @media(max-width:880px){
+    .wrap{padding:0 16px}
+    .kpis{grid-template-columns:1fr 1fr;margin-top:-56px}
+    .grid-2,.grid-3,.profile,.swot{grid-template-columns:1fr}
+    .swot-dyn{grid-template-columns:1fr 1fr}
+    .hero{padding:36px 0 92px}
+    .hero h1{font-size:32px}
+    .hero-grid{flex-direction:column;align-items:center;text-align:center}
+    .hero-quote{margin-left:auto;margin-right:auto}
+    .hero-photo img{height:260px}
+    /* nav vira barra rolável (sem sumir) */
+    .topnav .wrap{gap:10px}
+    .topnav-links{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .topnav-links::-webkit-scrollbar{display:none}
+    .brand-mini .tag-mini{display:none}
+  }
+  /* ===== MOBILE ===== */
+  @media(max-width:620px){
+    section{padding:30px 0 6px}
+    h2{font-size:21px}
+    .sec-desc{margin-left:0;font-size:14px}
+    .sec-head{gap:9px}
+    .sec-head .mark{height:26px}
+    .kpi{padding:18px 16px}
+    .kpi .num{font-size:28px}
+    .card{padding:18px}
+    .hero{padding:30px 0 84px}
+    .hero h1{font-size:27px}
+    .hero .sub{font-size:16px}
+    .hero-photo img{height:220px}
+    .chart-box{height:260px}
+    .chart-box.tall{height:300px}
+    .ra-readout{gap:16px}
+    .ra-readout .r{min-width:96px}
+    .ra-readout .rv{font-size:20px}
+    .ctrl-row{gap:8px}
+    .btn-reset{margin-left:0}
+    /* tabelas roláveis horizontalmente */
+    table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    .modal-content{padding:20px}
+    .topnav .wrap{height:56px}
+  }
+  /* ===== MOBILE (pequeno) ===== */
+  @media(max-width:460px){
+    .kpis{grid-template-columns:1fr;margin-top:-46px}
+    .swot-dyn{grid-template-columns:1fr}
+    .brand-mini{font-size:14px}
+    .kpi .num{font-size:26px}
+    .modal-foot{flex-direction:column-reverse;gap:8px}
+    .modal-foot button{width:100%}
+  }
+
+  /* =========================================================
+     DARK PREMIUM — camada de reestilização (override)
+     Reescreve superfícies, textos e acentos para o tema escuro.
+     ========================================================= */
+  body{
+    background:
+      radial-gradient(1000px 560px at 12% -8%, rgba(52,211,153,.10), transparent 60%),
+      radial-gradient(900px 560px at 100% -6%, rgba(59,130,246,.14), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  a{color:var(--azul-claro)}
+  ::selection{background:rgba(52,211,153,.3);color:#fff}
+  section{scroll-margin-top:78px}
+
+  /* Navegação fixa premium */
+  .topnav{position:sticky;top:0;z-index:200;background:rgba(9,15,28,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
+  .topnav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+  .brand-mini{display:flex;align-items:center;gap:11px;margin-right:auto;font-weight:800;color:var(--texto);font-size:15px;white-space:nowrap}
+  .brand-mini .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--verde),var(--azul-med));display:grid;place-items:center;color:#03120b;font-weight:900;font-size:15px;box-shadow:0 4px 14px rgba(52,211,153,.35)}
+  .brand-mini .tag-mini{font-weight:600;font-size:12px;color:var(--texto-sub)}
+  .topnav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .topnav-links a{color:var(--texto-sub);text-decoration:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:10px;transition:.15s;white-space:nowrap}
+  .topnav-links a:hover{color:var(--texto);background:rgba(255,255,255,.06)}
+
+  /* Hero premium */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 82% -25%, rgba(59,130,246,.28), transparent 60%),
+      radial-gradient(520px 320px at 8% 120%, rgba(52,211,153,.18), transparent 60%),
+      linear-gradient(135deg,#0a1424 0%,#0c1d33 52%,#0a2218 100%);
+    border-bottom:1px solid var(--borda);
+  }
+  .hero::after{background:radial-gradient(circle,rgba(52,211,153,.30),transparent 65%)}
+  .hero h1{background:linear-gradient(90deg,#fff 30%,#bfe9d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .badge-part{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+
+  /* KPIs — cartões de vidro */
+  .kpi{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--borda);border-top:3px solid var(--verde);box-shadow:var(--sombra)}
+  .kpi::after{content:"";position:absolute}
+  .kpi{position:relative;overflow:hidden}
+  .kpi .num{color:#fff;background:linear-gradient(90deg,#fff,#cfe9dc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .kpi .tag{color:var(--verde-claro)}
+  .kpi:hover{box-shadow:var(--sombra-hover);border-color:rgba(52,211,153,.4)}
+
+  /* Títulos e superfícies */
+  h2{color:#fff}
+  .sec-head .mark{box-shadow:0 0 14px rgba(52,211,153,.6)}
+  .sec-head.blue .mark{box-shadow:0 0 14px rgba(59,130,246,.6)}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--card);border:1px solid var(--borda);box-shadow:var(--sombra);transition:.25s}
+  .card:hover{border-color:rgba(255,255,255,.14)}
+  .card h3{color:var(--texto)}
+  .card.blue h3{color:var(--texto)}
+
+  /* Perfil / listas de definição */
+  .profile dd{color:var(--texto)}
+
+  /* Tabelas */
+  th{background:#0b1626;color:var(--azul-claro);border-bottom:1px solid var(--borda)}
+  td{border-bottom-color:var(--borda)}
+  tbody tr:hover{background:rgba(255,255,255,.045)}
+  tbody tr.on{background:rgba(52,211,153,.13)}
+  tfoot td{color:var(--verde-claro);border-top:2px solid var(--borda);background:rgba(255,255,255,.03)}
+
+  /* Filtros e segmentos */
+  .ra-btn{background:rgba(255,255,255,.04);color:var(--texto);border:1.5px solid var(--borda)}
+  .ra-btn:hover{border-color:var(--verde);color:#fff}
+  .ra-btn[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#04160e}
+  .seg{background:rgba(255,255,255,.05)}
+  .seg button{color:var(--texto-sub)}
+  .seg button[aria-pressed="true"]{background:var(--card-2);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .reset-btn{background:rgba(255,255,255,.04);color:#ff8a80;border-color:var(--borda)}
+  .reset-btn:hover{border-color:#ff8a80}
+  .filter-status{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35);color:var(--verde-claro)}
+  .ra-readout{border-top-color:var(--borda)}
+  .ra-readout .rv{color:var(--verde-claro)}
+
+  /* Sala de situação */
+  .in-evidence{border-color:var(--verde) !important;box-shadow:0 0 26px rgba(52,211,153,.4) !important}
+  tr.table-row-active{background-color:rgba(52,211,153,.14) !important}
+  .btn-reset{background:var(--azul-med);color:#fff}
+  .btn-reset:hover{background:var(--azul-claro);color:#06101f}
+  #copyOut h4,#respostaOut h4{color:var(--azul-claro)}
+  .ang{background:rgba(255,255,255,.035);border-left-color:var(--verde)}
+  .ang b{color:var(--verde-claro)}
+  .growth-pos{color:var(--verde-claro)}
+
+  /* Listas / pills */
+  .plist li{border-bottom-color:var(--borda)}
+  .plist.pos li::before{color:var(--verde)}
+  .plist.neg li::before{background:rgba(192,57,43,.22);color:#ff9a90}
+  .pill{background:rgba(52,211,153,.13);color:var(--verde-claro)}
+  .pill.blue{background:rgba(59,130,246,.16);color:var(--azul-claro)}
+
+  .metric-row{border-bottom-color:var(--borda)}
+  .metric-row .mv{color:var(--verde-claro)}
+  .gauge-num{color:#fff}
+
+  /* Timeline */
+  .tl-item:not(:last-child)::before{background:var(--borda)}
+  .tl-year{background:linear-gradient(160deg,var(--azul-med),#1e40af);color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35)}
+  .tl-year.g{background:linear-gradient(160deg,var(--verde),var(--verde-esc));color:#04160e;box-shadow:0 6px 18px rgba(52,211,153,.35)}
+  .tl-body h4{color:var(--texto)}
+  .tl-body .v{color:var(--verde-claro)}
+
+  /* SWOT clássico + callout */
+  .callout{background:linear-gradient(120deg,#0c2036,#0c3b2a);border:1px solid var(--borda);box-shadow:var(--sombra)}
+
+  /* Módulo 3 */
+  .qe-row{border-bottom-color:var(--borda)}
+  .qe-row .qv{color:#fff}
+  .qe-result{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35);color:var(--verde-claro)}
+  .progress-track{background:rgba(255,255,255,.06);border-color:var(--borda)}
+  .swot-context{background:rgba(59,130,246,.14);color:var(--azul-claro)}
+  .swot-dyn .quad{background:rgba(255,255,255,.025);border-color:var(--borda)}
+  .swot-dyn .quad h4{color:var(--texto)}
+  .swot-dyn li{color:var(--texto);border-bottom-color:var(--borda)}
+  .swot-dyn li::before{background:var(--verde);opacity:.7}
+  .comp-profile{border-bottom-color:var(--borda)}
+  .comp-profile strong{color:var(--azul-claro)}
+  .comp-read{background:rgba(255,255,255,.03);border-left-color:var(--azul-med);color:var(--texto-sub)}
+
+  /* Modais */
+  .modal-overlay{background:rgba(3,7,15,.78)}
+  .modal-content{background:var(--card);border:1px solid var(--borda);box-shadow:0 24px 60px rgba(0,0,0,.7)}
+  .modal-content h3{color:var(--texto)}
+  .briefing-box{background:#0a1322;color:var(--texto);border-color:var(--borda)}
+  .btn-action-secondary{background:transparent;color:var(--texto);border-color:var(--borda)}
+  .btn-action-secondary:hover{border-color:var(--azul-med);background:rgba(59,130,246,.1)}
+  .json-textarea{background:#0a1322;border-color:var(--borda)}
+
+  /* Footer */
+  footer{background:#0a1220;border-top:1px solid var(--borda);color:var(--texto)}
+  .srcs a{color:var(--azul-claro)}
+
+  /* =========================================================
+     INFO TOOLTIPS / POPOVERS (ícone ?)
+     ========================================================= */
+  .info-wrap{position:relative;display:inline-flex;align-items:center;vertical-align:middle}
+  .info-btn{
+    display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
+    background:rgba(255,255,255,.15);color:var(--verde-claro,#3cb56b);border:1px solid rgba(60,181,107,.4);
+    font-size:11px;font-weight:800;margin-left:8px;cursor:pointer;vertical-align:middle;transition:all .2s ease;
+    position:relative;font-family:inherit;line-height:1;padding:0;
+  }
+  .info-btn:hover,.info-btn.active{background:var(--verde,#0e8a3d);color:#04140d;border-color:var(--verde-claro,#3cb56b);transform:scale(1.1)}
+  .tooltip-popover{
+    position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:280px;max-width:78vw;
+    background:#1e293b;color:#f8fafc;border:1px solid var(--verde-claro,#3cb56b);border-radius:10px;padding:12px 14px;
+    font-size:12px;font-weight:400;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.55);z-index:1000;display:none;
+    text-align:left;white-space:normal;
+  }
+  .tooltip-popover.open{display:block;animation:tipFade .16s ease}
+  @keyframes tipFade{from{opacity:0}to{opacity:1}}
+  .tooltip-popover::before{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-bottom-color:var(--verde-claro,#3cb56b)}
+  .tooltip-popover strong{color:var(--verde-claro,#3cb56b);display:block;margin-bottom:4px;font-size:13px}
+  .tooltip-popover .tip-qg{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-style:italic;display:block}
+  .tooltip-popover.edge-right{left:auto;right:0;transform:none}
+  .tooltip-popover.edge-right::before{left:auto;right:8px;transform:none}
+  .tooltip-popover.edge-left{left:0;transform:none}
+  .tooltip-popover.edge-left::before{left:12px;transform:none}
+
+  /* Card — 5 territórios de menor votação */
+  #cardMenores tbody tr{cursor:default}
+  #cardMenores .rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(192,57,43,.2);color:#ff9a90;font-weight:800;font-size:12px}
+  #cardMenores .zn{color:var(--texto-sub);font-weight:600;font-size:12px}
+  #cardMenores .pen-neg{color:#ff9a90;font-weight:800}
+
+  /* Card em destaque de contexto (eleitorado 2026) já usa .card.blue */
+
+  /* ===== Scrollbar dark premium ===== */
+  html{scrollbar-width:thin;scrollbar-color:var(--verde) var(--bg-2)}
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--bg-2)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--verde),var(--azul-med));border-radius:10px;border:3px solid var(--bg-2)}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--verde-claro),var(--azul-claro))}
+  ::-webkit-scrollbar-corner{background:var(--bg-2)}
+
+  /* ===== Botão "voltar ao topo" ===== */
+  .to-top{
+    position:fixed;right:22px;bottom:22px;z-index:300;width:48px;height:48px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,var(--verde),var(--azul-med));
+    color:#04140d;font-size:20px;font-weight:900;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+    box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(14px);transition:.28s ease;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{filter:brightness(1.12);box-shadow:0 12px 32px rgba(52,211,153,.42)}
+  @media(max-width:620px){ .to-top{right:16px;bottom:16px;width:44px;height:44px} }
+
+  /* ===== Correções responsivas pós-override (garantem precedência no mobile) ===== */
+  @media(max-width:880px){
+    .topnav .wrap{gap:10px}
+    .topnav-links{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .topnav-links::-webkit-scrollbar{display:none}
+    .brand-mini .tag-mini{display:none}
+  }
+  @media(max-width:620px){ .topnav .wrap{height:56px} }
+  @media(max-width:460px){ .brand-mini{font-size:14px} }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV FIXA — navegação premium por seções
+     ============================================================ -->
+<nav class="topnav" aria-label="Navegação do painel">
+  <div class="wrap">
+    <span class="brand-mini"><span class="logo">RV</span> Reginaldo Veras <span class="tag-mini">· Painel DF 2026</span></span>
+    <div class="topnav-links">
+      <a href="#perfil">Perfil</a>
+      <a href="#desempenho">Geomarketing</a>
+      <a href="#narrativas">Narrativas</a>
+      <a href="#projecao-swot">Projeção &amp; SWOT</a>
+      <a href="#narrativa">Eixos</a>
+      <a href="#estrategia2026">Estratégia</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HEADER / HERO
+     ============================================================ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="badge-part"><span class="dot"></span> Partido Verde (PV) · Federação Brasil da Esperança</span>
+        <h1>Prof. Reginaldo Veras</h1>
+        <p class="sub">Deputado Federal pelo Distrito Federal · Mandato 2023–2027</p>
+        <p class="tagline">Fiscalização firme, independência política e foco em resultados para o DF.</p>
+        <figure class="hero-quote">
+          <blockquote class="quote">"Não estou na Câmara para fazer amizade."</blockquote>
+          <figcaption>Reginaldo Veras, em entrevista ao Metrópoles</figcaption>
+        </figure>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/reginaldo_veras.png" alt="Deputado Federal Reginaldo Veras, de terno azul, em pé">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     NAV — KPIs ELEITORAIS
+     ============================================================ -->
+<nav class="wrap" aria-label="Indicadores eleitorais-chave">
+  <ul class="kpis" style="list-style:none">
+    <li class="kpi" id="kpi1" role="figure"><div class="num" id="kpi1Num"></div><div class="lbl" id="kpi1Lbl"></div><div class="tag" id="kpi1Tag"></div></li>
+    <li class="kpi" id="kpi2" role="figure"><div class="num" id="kpi2Num"></div><div class="lbl" id="kpi2Lbl"></div><div class="tag" id="kpi2Tag"></div></li>
+    <li class="kpi" id="kpi3" role="figure"><div class="num" id="kpi3Num"></div><div class="lbl" id="kpi3Lbl"></div><div class="tag" id="kpi3Tag"></div></li>
+    <li class="kpi" id="kpi4" role="figure"><div class="num" id="kpi4Num"></div><div class="lbl" id="kpi4Lbl"></div><div class="tag" id="kpi4Tag"></div></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     MAIN — CORPO ANALÍTICO
+     ============================================================ -->
+<main>
+
+  <!-- ---------- PERFIL: Raio-X do mandato e trajetória ---------- -->
+  <section id="perfil" aria-labelledby="perfil-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="mark"></span><h2 id="perfil-h">Raio-X do Mandato e Trajetória</h2></div>
+      <p class="sec-desc">Educador de formação e professor de cursinhos preparatórios, Reginaldo Veras construiu sua base política no DF antes de chegar à Câmara Federal — com votação crescente a cada pleito.</p>
+      <div class="grid-2">
+        <article class="card">
+          <h3><span class="ic">🪪</span> Ficha do parlamentar</h3>
+          <dl class="profile">
+            <div><dt>Nome completo</dt><dd>Reginaldo Veras Coelho</dd></div>
+            <div><dt>Nascimento</dt><dd>02/01/1973 · Crateús (CE)</dd></div>
+            <div><dt>Cargo atual</dt><dd>Deputado Federal · DF</dd></div>
+            <div><dt>Mandato</dt><dd>2023–2027</dd></div>
+            <div><dt>Partido</dt><dd>Partido Verde (PV)</dd></div>
+            <div><dt>Federação</dt><dd>Brasil da Esperança</dd></div>
+            <div><dt>Formação</dt><dd>Professor · concursos</dd></div>
+            <div><dt>Base territorial</dt><dd>Ceilândia (30 anos)</dd></div>
+          </dl>
+          <p class="note">Base de dados: Câmara dos Deputados e TSE.</p>
+        </article>
+        <article class="card blue">
+          <h3><span class="ic">📈</span> Trajetória eleitoral</h3>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="tl-year">2014<small>PDT · Distrital</small></div>
+              <div class="tl-body"><h4>Primeiro mandato distrital</h4><p>Eleito com <span class="v">12.506 votos</span>. Mandato 2015–2018.</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2018<small>PDT · Distrital</small></div>
+              <div class="tl-body"><h4>Reeleição em alta</h4><p>Reeleito com <span class="v">27.998 votos</span> — o <strong>3º mais votado</strong> do DF (+124%).</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year g">2022<small>PV · Federal</small></div>
+              <div class="tl-body"><h4>Salto para a Câmara Federal</h4><p>Eleito com <span class="v">54.557 votos (3,39%)</span> — um dos 5 novos federais do DF (+95%).</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year g">2026<small>PV · Reeleição</small></div>
+              <div class="tl-body"><h4>Candidatura anunciada</h4><p>Vaga garantida na federação; cenário de <strong>alta probabilidade</strong>.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- DESEMPENHO: Análise geográfica por RAs ---------- -->
+  <section id="desempenho" aria-labelledby="desempenho-h">
+    <div class="wrap">
+      <div class="sec-head blue"><span class="mark"></span><h2 id="desempenho-h">Análise Geográfica por Regiões Administrativas (RAs)</h2><span class="focus-badge" id="focusBadge" aria-live="polite"></span></div>
+      <p class="sec-desc">As 5 principais zonas concentraram <strong>27.023 votos — 49,5% do total</strong>. Use o filtro para inspecionar a <strong>penetração eleitoral</strong> (votos ÷ eleitores) por Região Administrativa.</p>
+
+      <article class="card blue" style="margin-bottom:22px;padding:18px 22px">
+        <h3 style="margin-bottom:12px"><span class="ic">🗳️</span> Colégio Eleitoral do DF · 2026 <span style="font-weight:600;font-size:12px;color:var(--texto-sub)">(TRE-DF · 20/07/2026)</span><button class="info-btn" data-tip-title="Eleitorado 2026" data-tip="Números oficiais do TRE-DF (jul/2026): 2.562.037 cadastrados, 2.253.732 aptos, 94,4% com biometria. É o colégio eleitoral que decide 2026." data-tip-qg="Contexto atual; votos e penetração por RA abaixo são da eleição de 2022.">?</button></h3>
+        <div class="ra-readout" style="border-top:none;padding-top:0;margin-top:0">
+          <div class="r"><div class="rv">2.562.037</div><div class="rl">Eleitores cadastrados</div></div>
+          <div class="r"><div class="rv">2.253.732</div><div class="rl">Aptos a votar (2026)</div></div>
+          <div class="r"><div class="rv">94,4%</div><div class="rl">Aptos com biometria</div></div>
+          <div class="r"><div class="rv">184.227</div><div class="rl">Maior zona · 15ª (Águas Claras/Tag. Sul)</div></div>
+          <div class="r"><div class="rv">+432 mil</div><div class="rl">Ceilândia (8ª+16ª+20ª) · maior polo</div></div>
+        </div>
+        <p class="note">Fonte oficial: TRE-DF (20/07/2026). Contexto do eleitorado apto para 2026. Os votos e a penetração por RA abaixo referem-se à eleição de <strong>2022</strong> (base oficial TSE/TRE-DF).</p>
+      </article>
+
+      <!-- Filtro interativo por RA -->
+      <article class="card" id="biControls" style="margin-bottom:22px">
+        <h3><span class="ic">🎛️</span> Painel de BI · Filtragem Cruzada por RA<button class="info-btn" data-tip-title="Filtragem cruzada (BI)" data-tip="Clique numa RA (barra, rosca ou linha da tabela) para filtrar todo o painel por aquele território — KPIs, SWOT e briefing se ajustam ao filtro ativo." data-tip-qg="Monte a ação de campo de uma RA específica em segundos.">?</button></h3>
+        <div class="filter-status" id="filterStatus" aria-live="polite"></div>
+        <div class="ctrl-row">
+          <span class="seg-lbl">Métrica</span>
+          <div class="seg" id="metricSeg" role="group" aria-label="Selecionar métrica"></div>
+          <span class="seg-lbl">Estratégia</span>
+          <div class="seg" id="catSeg" role="group" aria-label="Filtrar por categoria estratégica"></div>
+          <button class="btn-reset" id="resetBtn" type="button">✕ Limpar filtros</button>
+          <button id="btn-gerar-briefing" class="btn-briefing" type="button">📄 Gerar Briefing de Campo (WhatsApp)</button>
+          <button id="btn-admin-dados" class="btn-admin" type="button">⚙️ Dados &amp; Config</button>
+        </div>
+        <div class="ra-filter" id="raFilter" role="group" aria-label="Filtrar por Região Administrativa"></div>
+        <div class="chart-box tall"><canvas id="chRA" aria-label="Gráfico interativo por Região Administrativa" role="img"></canvas></div>
+        <div class="ra-readout" id="raReadout" aria-live="polite"></div>
+        <p class="note">Votos e eleitorado por RA: <strong>dados oficiais TSE/TRE-DF 2022</strong> (total 54.557). Clique nas barras, na rosca ou nas linhas da tabela para cruzar filtros. A "Meta 2026" é estratégica (distribuição proporcional de 85.000).</p>
+      </article>
+
+      <div class="grid-2">
+        <article class="card" id="cardPen">
+          <h3><span class="ic">🎯</span> Penetração eleitoral por zona (%)<button class="info-btn" data-tip-title="Penetração eleitoral" data-tip="Percentual dos eleitores da zona que votaram no candidato: votos ÷ total de eleitores × 100. Mede a força relativa, não o volume absoluto de votos." data-tip-qg="Muita votação com baixa penetração = território com espaço para crescer.">?</button></h3>
+          <div class="chart-box"><canvas id="chPen" aria-label="Penetração por zona eleitoral" role="img"></canvas></div>
+          <p class="note">Penetração = votos do candidato ÷ total de eleitores da zona.</p>
+        </article>
+        <article class="card blue" id="cardReg">
+          <h3><span class="ic">🌎</span> Concentração de votos por RA<button class="info-btn" data-tip-title="Concentração de votos" data-tip="Como os 54.557 votos de 2022 se distribuem entre as principais RAs. Fatias grandes indicam dependência da campanha daquele território." data-tip-qg="Blindar os grandes protege a base; diversificar reduz o risco eleitoral.">?</button></h3>
+          <div class="chart-box"><canvas id="chReg" aria-label="Distribuição de votos por Região Administrativa" role="img"></canvas></div>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top:22px">
+        <h3><span class="ic">📋</span> Detalhamento por zona eleitoral (2022)<button class="info-btn" data-tip-title="5 maiores zonas (2022)" data-tip="As cinco zonas onde o candidato mais somou votos, com eleitorado e penetração. Dados oficiais TSE/TRE-DF." data-tip-qg="São os redutos a blindar: presença constante e prova de entrega.">?</button></h3>
+        <table>
+          <caption>Votos, eleitorado e penetração — as 5 maiores zonas de Reginaldo Veras no DF.</caption>
+          <thead>
+            <tr><th scope="col">Zona</th><th scope="col">Região Administrativa</th><th scope="col">Eleitores</th><th scope="col">Votos</th><th scope="col">Penetração</th></tr>
+          </thead>
+          <tbody id="zonaBody">
+            <tr data-ra="Ceilândia"><td><strong>Zona 8</strong></td><td>Ceilândia Centro</td><td>137.509</td><td>6.855</td><td><span class="pen-bar" style="width:60px"></span>4,99%</td></tr>
+            <tr data-ra="Águas Claras"><td><strong>Zona 15</strong></td><td>Águas Claras</td><td>158.827</td><td>6.587</td><td><span class="pen-bar" style="width:50px"></span>4,15%</td></tr>
+            <tr data-ra="Taguatinga"><td><strong>Zona 19</strong></td><td>Taguatinga</td><td>106.465</td><td>5.184</td><td><span class="pen-bar" style="width:58px"></span>4,87%</td></tr>
+            <tr data-ra="Ceilândia"><td><strong>Zona 16</strong></td><td>Ceilândia Norte / Brazlândia</td><td>149.246</td><td>5.014</td><td><span class="pen-bar" style="width:40px"></span>3,36%</td></tr>
+            <tr data-ra="Taguatinga"><td><strong>Zona 3</strong></td><td>Taguatinga</td><td>70.713</td><td>3.383</td><td><span class="pen-bar" style="width:57px"></span>4,78%</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Total Top 5 (49,5% dos votos)</td><td>27.023</td><td>—</td></tr></tfoot>
+        </table>
+      </article>
+
+      <article class="card" id="cardMenores" style="margin-top:22px">
+        <h3><span class="ic" style="background:#c0392b">🔻</span> 5 territórios de menor votação · 2022 <span style="font-weight:600;font-size:12px;color:var(--texto-sub)">— fronteiras de expansão</span><button class="info-btn" data-tip-title="Fronteiras de expansão" data-tip="As cinco menores votações por território em 2022 (base oficial). Baixa penetração = maior espaço para conquistar votos novos em 2026." data-tip-qg="3 das 5 estão no Plano Piloto: o desafio central da campanha.">?</button></h3>
+        <table>
+          <caption>Menores votações nominais do Prof. Veras por território (base oficial TSE/TRE-DF 2022). Baixa penetração = maior espaço para crescer em 2026.</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Território · zona eleitoral</th><th scope="col">Eleitores</th><th scope="col">Votos 2022</th><th scope="col">Penetração</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rk">1</span></td><td>Paranoá / Varjão / Itapoã / Lago Norte <span class="zn">· Z2</span></td><td>106.364</td><td>1.005</td><td><span class="pen-neg">0,94%</span></td></tr>
+            <tr><td><span class="rk">2</span></td><td>Brasília – Asa Sul <span class="zn">· Z1</span></td><td>73.260</td><td>1.194</td><td><span class="pen-neg">1,63%</span></td></tr>
+            <tr><td><span class="rk">3</span></td><td>Cruzeiro / Sudoeste / Octogonal <span class="zn">· Z11</span></td><td>73.663</td><td>1.355</td><td><span class="pen-neg">1,84%</span></td></tr>
+            <tr><td><span class="rk">4</span></td><td>Brasília – Asa Norte <span class="zn">· Z14</span></td><td>102.989</td><td>1.492</td><td><span class="pen-neg">1,45%</span></td></tr>
+            <tr><td><span class="rk">5</span></td><td>Santa Maria <span class="zn">· Z4</span></td><td>99.266</td><td>1.501</td><td><span class="pen-neg">1,51%</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Somam <strong>6.547 votos</strong> — 12,0% do total</td><td>6.547</td><td>—</td></tr></tfoot>
+        </table>
+        <p class="note">Forte concentração no Plano Piloto (Asa Sul, Asa Norte, Cruzeiro/Sudoeste) — o principal <strong>desafio de penetração</strong> da campanha 2026, coerente com a estratégia de "furar a bolha" central.</p>
+      </article>
+
+      <div class="grid-2" style="margin-top:22px">
+        <article class="card" id="raMatrix">
+          <h3><span class="ic">🗂️</span> Matriz de RAs · votos, meta e crescimento<button class="info-btn" data-tip-title="Matriz de RAs" data-tip="Votos oficiais de 2022, meta 2026 (distribuição proporcional de 85.000) e crescimento necessário por RA. Clique numa linha para acionar a sala de situação." data-tip-qg="Priorize pelo gap de votos: onde falta mais para bater a meta.">?</button></h3>
+          <table>
+            <caption>Clique em uma RA para acionar a sala de situação. Valores marcados com * são metas/expansão ilustrativas.</caption>
+            <thead><tr><th scope="col">Região Administrativa</th><th scope="col">Categoria</th><th scope="col">Votos 2022</th><th scope="col">Meta 2026</th><th scope="col">Crescimento</th></tr></thead>
+            <tbody id="raBody"></tbody>
+          </table>
+        </article>
+        <article class="card blue" id="copyCard">
+          <h3><span class="ic">🖊️</span> Estratégia de Conteúdo · Copywriting</h3>
+          <div id="copyOut" aria-live="polite"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- NARRATIVAS: Radar de sentimento, rejeição e resposta ---------- -->
+  <section id="narrativas" aria-labelledby="narrativas-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="mark"></span><h2 id="narrativas-h">Radar de Narrativas, Sentimento &amp; Rejeição</h2><span class="focus-badge" id="pautaBadge" aria-live="polite"></span></div>
+      <p class="sec-desc">Monitoramento de temas sensíveis, percepção pública e inteligência de discurso para o DF em 2026. Valores de sentimento/rejeição são ilustrativos (*) — plugar à escuta social/pesquisa.</p>
+      <div class="grid-3">
+
+        <article class="card" id="cardRejeicao">
+          <h3><span class="ic">🌡️</span> Termômetro de rejeição global<button class="info-btn" data-tip-title="Saldo de imagem" data-tip="Aprovação menos rejeição (ex.: 62% − 15% = +47 pts). Mede o quanto a imagem é positiva no saldo líquido. Valores ilustrativos (*) até integrar pesquisa." data-tip-qg="Saldo alto abre espaço para pautas ousadas; baixo pede cautela.">?</button></h3>
+          <div class="chart-box"><canvas id="chRejeicao" role="img" aria-label="Aprovação 62%, neutro 23%, rejeição 15%"></canvas></div>
+          <div class="ra-readout" style="justify-content:space-around">
+            <div class="r"><div class="rv">62%</div><div class="rl">Aprovação</div></div>
+            <div class="r"><div class="rv" style="color:var(--texto-sub)">23%</div><div class="rl">Neutro/Desconhece</div></div>
+            <div class="r"><div class="rv" style="color:#c0392b">15%</div><div class="rl">Rejeição</div></div>
+          </div>
+          <p class="note">Saldo líquido de imagem: <strong class="growth-pos">+47 pts</strong>*.</p>
+        </article>
+
+        <article class="card blue" id="cardPautas">
+          <h3><span class="ic">🔥</span> Matriz de pautas quentes no DF<button class="info-btn" data-tip-title="Sentimento por pauta" data-tip="Percentual de percepção favorável a cada tema. Verde = pauta de força; laranja = pauta crítica/de cobrança. Ilustrativo até plugar escuta social/pesquisa." data-tip-qg="Ataque pelas pautas verdes; defenda-se com dados nas laranjas.">?</button></h3>
+          <div class="chart-box tall"><canvas id="chPautas" role="img" aria-label="Sentimento favorável por tema"></canvas></div>
+          <div class="ra-filter" id="pautaFilter" role="group" aria-label="Selecionar pauta"></div>
+          <p class="note">Clique numa pauta (barra ou botão) para gerar a resposta tática.</p>
+        </article>
+
+        <article class="card" id="cardResposta">
+          <h3><span class="ic">🚨</span> Sala de resposta rápida &amp; gestão de crise</h3>
+          <div id="respostaOut" aria-live="polite"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- PROJEÇÃO 2026 + SWOT REATIVA (Módulo 3) ---------- -->
+  <section id="projecao-swot" aria-labelledby="projecao-h">
+    <div class="wrap">
+      <div class="sec-head blue"><span class="mark"></span><h2 id="projecao-h">Projeção Eleitoral 2026 &amp; Matriz SWOT Estratégica</h2><span class="focus-badge" id="swotMode" aria-live="polite"></span></div>
+      <p class="sec-desc">Cálculo de Quociente Eleitoral (8 vagas no DF), cenários de nominata e inteligência de risco. Valores de projeção são ilustrativos (*) — calibrar com pesquisa/QG.</p>
+      <div class="grid-3">
+
+        <!-- Card 1 — Simulador de Quociente Eleitoral -->
+        <article class="card" id="cardQE">
+          <h3><span class="ic">🧮</span> Quociente Eleitoral &amp; Vagas · DF (8 vagas)<button class="info-btn" data-tip-title="Quociente eleitoral" data-tip="Votos válidos ÷ número de vagas (8 no DF). Define quantas cadeiras a federação conquista. Em 2022 foi ~200.940 (1.607.519 ÷ 8)." data-tip-qg="O candidato ajuda a federação a bater o QE; a sobra define quem entra.">?</button></h3>
+          <dl class="qe-list">
+            <div class="qe-row"><dt>Quociente Eleitoral estimado (DF)</dt><span class="qv" id="qeQuoc">~200.000*</span></div>
+            <div class="qe-row"><dt>Meta do Prof. Veras</dt><span class="qv" id="qeMeta">85.000</span></div>
+            <div class="qe-row"><dt>Contribuição sobre o QE</dt><span class="qv" id="qeContrib">42,5%</span></div>
+            <div class="qe-row"><dt>Restante da nominata/federação</dt><span class="qv" id="qeRest">~125.000*</span></div>
+          </dl>
+          <div class="qe-result">📌 Resultado projetado: <strong>1ª Cadeira Garantida</strong> + Disputa Forte na 1ª Sobra <strong>(80%)</strong>.</div>
+          <div class="progress-wrap">
+            <div class="progress-track" role="img" aria-label="Contribuição do Prof. Veras sobre o 1º quociente da federação">
+              <div class="progress-fill veras" id="qeBarVeras" style="width:42.5%">Veras 42,5%</div>
+              <div class="progress-fill nominata" id="qeBarNom" style="width:57.5%">Nominata 57,5%</div>
+            </div>
+            <div class="progress-scale"><span>0</span><span id="qeScale">1º Quociente da Federação ≈ 200.000</span></div>
+            <div class="progress-legend">
+              <span><i class="lg-dot" style="background:var(--verde)"></i> <span id="qeLegVeras">Prof. Veras — 85.000 votos</span></span>
+              <span><i class="lg-dot" style="background:var(--azul-med)"></i> <span id="qeLegNom">Demais da federação — 125.000</span></span>
+            </div>
+          </div>
+          <p class="note">Âncora oficial: em 2022 o DF teve <strong>1.607.519 votos válidos</strong> p/ Deputado Federal → quociente real ≈ <strong>200.940</strong> (÷ 8 vagas). Para 2026, o eleitorado apto subiu para <strong>2.253.732</strong> (TRE-DF, jul/2026), sustentando a estimativa de ~200 mil. O QE define quantas cadeiras a federação conquista; o desempenho individual define quem as ocupa.</p>
+        </article>
+
+        <!-- Card 2 — Matriz SWOT dinâmica e reativa -->
+        <article class="card blue" id="cardSwotDyn">
+          <h3><span class="ic">🧭</span> Matriz SWOT Dinâmica &amp; Reativa<button class="info-btn" data-tip-title="SWOT reativa" data-tip="Forças, Oportunidades, Fraquezas e Ameaças que se recalibram conforme a RA (Geomarketing) ou a pauta (Narrativas) selecionada no painel." data-tip-qg="Abra a SWOT do território antes de definir o discurso local.">?</button></h3>
+          <div class="swot-context" id="swotContext">Cenário: <strong>Geral DF</strong></div>
+          <div class="swot-dyn">
+            <div class="quad q-s"><h4><span class="bdg">🟢</span> Forças</h4><ul id="swotS"></ul></div>
+            <div class="quad q-o"><h4><span class="bdg">🟡</span> Oportunidades</h4><ul id="swotO"></ul></div>
+            <div class="quad q-w"><h4><span class="bdg">🟧</span> Fraquezas</h4><ul id="swotW"></ul></div>
+            <div class="quad q-t"><h4><span class="bdg">🔴</span> Ameaças</h4><ul id="swotT"></ul></div>
+          </div>
+          <p class="note">Selecione uma RA (Geomarketing) ou uma Pauta (Narrativas) para recalibrar os 4 quadrantes. "Limpar filtros" retorna ao cenário Geral DF.</p>
+        </article>
+
+        <!-- Card 3 — Radar de perfis concorrentes -->
+        <article class="card" id="cardRadar">
+          <h3><span class="ic">🎯</span> Radar de Perfis Concorrentes no DF<button class="info-btn" data-tip-title="Radar de concorrentes" data-tip="Força territorial estimada dos perfis adversários (servidor/institucional, religioso/conservador, assistencialista) frente ao Prof. Veras. Escala qualitativa 0–10." data-tip-qg="Saiba com quem você disputa cada RA antes de investir mídia.">?</button></h3>
+          <div class="chart-box"><canvas id="chConc" role="img" aria-label="Radar comparando a força territorial dos perfis concorrentes e do Prof. Veras"></canvas></div>
+          <div style="margin-top:6px">
+            <div class="comp-profile"><span class="comp-ico" style="background:var(--azul-med)">👔</span><div><strong>Servidor / Plano Piloto</strong> — disputa pelo voto de opinião institucional.</div></div>
+            <div class="comp-profile"><span class="comp-ico" style="background:var(--amarelo);color:#5c4500">✝</span><div><strong>Religioso / Conservador</strong> — forte em Ceilândia, Samambaia e Planaltina.</div></div>
+            <div class="comp-profile"><span class="comp-ico" style="background:#c0392b">🏛️</span><div><strong>Máquina / Assistencialista</strong> — presença em áreas de vulnerabilidade social.</div></div>
+          </div>
+          <div class="comp-read" id="compRead"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- NARRATIVA: Eixos de atuação ---------- -->
+  <section id="narrativa" aria-labelledby="narrativa-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="mark"></span><h2 id="narrativa-h">Eixos de Atuação</h2></div>
+      <p class="sec-desc">Agenda ancorada na experiência de sala de aula e na defesa do funcionalismo — coerente com sua trajetória.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3><span class="ic">🎓</span> Educação Pública</h3>
+          <p style="font-size:14px;color:var(--texto-sub)">2º Vice-Presidente da <strong>Comissão de Educação</strong> da Câmara (desde abr/2025). Diálogo constante com entidades do magistério — origem do seu <em>voto de opinião</em>.</p>
+          <div style="margin-top:12px">
+            <span class="pill">SINTIBREF-DF</span><span class="pill">SAE-DF</span><span class="pill">Cursinhos de concurso</span>
+          </div>
+        </article>
+        <article class="card blue">
+          <h3><span class="ic">🛡️</span> Segurança do Servidor</h3>
+          <p style="font-size:14px;color:var(--texto-sub)">Defesa da <strong>segurança jurídica e previdenciária</strong> do funcionalismo: crítico da Reforma Administrativa e contrário ao <strong>PLC 122/17</strong>. Autor de PLP que autoriza o servidor a atuar como MEI/SLU.</p>
+          <div style="margin-top:12px">
+            <span class="pill blue">Sindilegis</span><span class="pill blue">Renda complementar</span>
+          </div>
+          <p class="note">Obs.: o editorial-fonte não registra posições sobre segurança pública — eixo a desenvolver com dados próprios.</p>
+        </article>
+        <article class="card">
+          <h3><span class="ic">💧</span> Gestão &amp; Transparência</h3>
+          <p style="font-size:14px;color:var(--texto-sub)">Renunciou a indenizações e auxílios. Defende corte de gastos com publicidade legislativa e fim de <strong>"supersalários"</strong> em estatais do DF. Prestação de contas pública no site oficial.</p>
+          <div style="margin-top:12px">
+            <span class="pill">Austeridade</span><span class="pill">Dados abertos</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- ESTRATÉGIA 2026: SWOT + expansão de votos ---------- -->
+  <section id="estrategia2026" aria-labelledby="estrategia-h">
+    <div class="wrap">
+      <div class="sec-head blue"><span class="mark"></span><h2 id="estrategia-h">Matriz SWOT &amp; Estratégia de Expansão · 2026</h2></div>
+      <p class="sec-desc">Leitura estratégica para a reeleição, apoiada em base consolidada e vaga garantida na federação PT-PCdoB-PV.</p>
+
+      <div class="swot">
+        <article class="card s">
+          <h3><span class="ic">💪</span> <span>Forças <span class="q">(Strengths)</span></span></h3>
+          <ul class="plist pos">
+            <li><strong>Voto de opinião / Educação Pública</strong> — base fiel de professores e servidores</li>
+            <li><strong>Base consolidada</strong> — 54.557 votos (2022) e crescimento a cada pleito</li>
+            <li><strong>Vaga garantida na federação</strong> — sem disputa interna pela cadeira do PV</li>
+            <li><strong>Disciplina partidária</strong> de 95,73% — credibilidade com a coligação</li>
+            <li><strong>Coerência e austeridade</strong> — marca institucional, não personalista</li>
+          </ul>
+        </article>
+        <article class="card w">
+          <h3><span class="ic" style="background:#c0392b">!</span> <span>Fraquezas <span class="q">(Weaknesses)</span></span></h3>
+          <ul class="plist neg">
+            <li><strong>Desafio de penetração em RAs</strong> — apenas 1,63% no Plano Piloto</li>
+            <li><strong>Impacto legislativo a comprovar</strong> — dos 35 projetos, quantos viraram lei?</li>
+            <li><strong>Baixa visibilidade midiática</strong> frente a pares da mesma base</li>
+            <li><strong>Ruído do voto no Fundo Constitucional do DF</strong> gerou críticas</li>
+          </ul>
+        </article>
+        <article class="card o">
+          <h3><span class="ic" style="background:var(--azul-med)">↑</span> <span>Oportunidades <span class="q">(Opportunities)</span></span></h3>
+          <ul class="plist pos">
+            <li><strong>Expansão no Plano Piloto</strong> — grande colégio eleitoral subexplorado</li>
+            <li><strong>Federação forte</strong> (PT-PCdoB-PV) puxando votos de legenda</li>
+            <li><strong>Leitura otimista de especialistas</strong> apontando eleição</li>
+            <li><strong>Capilaridade educacional</strong> — rede de ex-alunos concurseiros</li>
+          </ul>
+        </article>
+        <article class="card t">
+          <h3><span class="ic" style="background:var(--amarelo);color:#5c4500">⚠</span> <span>Ameaças <span class="q">(Threats)</span></span></h3>
+          <ul class="plist neg">
+            <li><strong>Cenário aberto e pulverizado</strong> na disputa federal do DF</li>
+            <li><strong>Concorrentes fortes</strong>: Fred Linhares, J. Roriz Neto, Erika Kokay, Bia Kicis</li>
+            <li><strong>Poucas vagas</strong> para muitos nomes competitivos</li>
+            <li><strong>Volatilidade do eleitor</strong> de classe média (Águas Claras)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top:22px">
+        <h3>Estratégia de expansão de votos</h3>
+        <p>Blindar a base de Ceilândia, Taguatinga e Águas Claras (49,5% dos votos) enquanto se ataca o <strong>desafio de penetração em RAs centrais</strong> — sobretudo o Plano Piloto (1,63%) — com a bandeira de educação e valorização do servidor. A vaga federativa reduz o risco e libera energia para conquistar eleitorado novo.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <article class="card blue">
+          <h3><span class="ic">⚙️</span> Disciplina partidária · 2024<button class="info-btn" data-tip-title="Disciplina partidária" data-tip="Percentual de votos do parlamentar alinhados à orientação do partido/federação. 95,73% indica alta fidelidade. Fonte/ano a confirmar." data-tip-qg="Alta disciplina fortalece a relação com a federação PT-PCdoB-PV.">?</button></h3>
+          <div class="gauge-wrap">
+            <div class="chart-box" style="height:220px"><canvas id="chGauge" aria-label="Disciplina partidária de 95,73%" role="img"></canvas></div>
+            <div class="gauge-num">95,73%</div>
+            <p class="gauge-sub">Alinhamento com o PV — credibilidade junto à federação.</p>
+          </div>
+        </article>
+        <article class="card">
+          <h3><span class="ic">🧭</span> Frentes prioritárias</h3>
+          <div class="metric-row"><div class="mv" style="color:var(--amarelo)">1,63%</div><div class="md"><strong>Plano Piloto</strong> — principal frente de conquista de votos novos.</div></div>
+          <div class="metric-row"><div class="mv">49,5%</div><div class="md"><strong>Top 5 zonas</strong> — base a ser blindada (Ceilândia, Taguatinga, Águas Claras).</div></div>
+          <div class="metric-row"><div class="mv">2</div><div class="md"><strong>Vagas do PV</strong> na federação — Veras ocupa uma delas.</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER — fontes oficiais e créditos
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <p class="brand">Prof. Reginaldo Veras · DF</p>
+    <p class="fnote">Painel analítico produzido a partir do editorial "Reginaldo Veras — Um Deputado Comprometido com Educação e Servidores Públicos do DF".</p>
+    <p class="srcs"><strong>Fontes oficiais:</strong> TSE/TRE-DF · Resultados 2022 (votação nominal por zona — 54.557 votos) · <a href="https://www.tre-df.jus.br/comunicacao/noticias/2026/Julho/distrito-federal-ultrapassa-2-56-milhoes-de-eleitores-e-registra-94-4-do-eleitorado-apto-com-biometria-1" style="color:#cfe3d6">TRE-DF · Estatística do eleitorado (20/07/2026)</a> · Portal da Câmara dos Deputados · Câmara Legislativa do DF · Polijetro (mapa de votos/eleitorado por seção). <strong>Imprensa/análises:</strong> Metrópoles · Correio Braziliense · Jornal de Brasília · Poder360 · Paraná Pesquisas (Reg. TSE DF-01326/2026). · Créditos: QG de Campanha · Atualizado em 22/07/2026.</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL — Gerador de Briefing Tático (WhatsApp)
+     ============================================================ -->
+<div id="modal-briefing" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="briefing-title" style="display:none">
+  <div class="modal-content">
+    <h3 id="briefing-title">📄 Briefing Tático compilado em Tempo Real</h3>
+    <p class="modal-sub">Gerado a partir dos filtros ativos no painel (RA, categoria e pauta). Pronto para colar no grupo de campo.</p>
+    <div class="briefing-box" id="briefingBox" tabindex="0" aria-live="polite"></div>
+    <div class="modal-foot">
+      <button id="btn-fechar-modal" class="btn-action-secondary" type="button">Fechar</button>
+      <button id="btn-copiar-briefing" class="btn-action-primary" type="button">📋 Copiar para WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL — Injeção de Dados Reais & Configuração (Passo 3)
+     ============================================================ -->
+<div id="modal-admin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title" style="display:none">
+  <div class="modal-content" style="max-width:680px">
+    <h3 id="admin-title">⚙️ Injeção de Dados Reais &amp; Configuração</h3>
+    <p class="modal-sub">Cole um JSON com a mesma estrutura do <code>DATASET_PADRAO</code> (chaves <strong>ras</strong>, <strong>pautas</strong> e <strong>projecao</strong>) para plugar dados do TRE-DF / pesquisa. A camada analítica (metas, votos, pautas, projeção, KPIs, SWOT e briefing) é recalculada na hora.</p>
+    <textarea id="adminJson" class="json-textarea" spellcheck="false" aria-label="Editor JSON do dataset"></textarea>
+    <div id="adminStatus" class="admin-status" aria-live="polite"></div>
+    <p class="admin-help">Cada RA exige <code>nome, votos, meta, categoria</code> (reduto/expansao/desafio). Cada pauta exige <code>nome, sentimento, tipo</code> (positivo/critico). Os gráficos históricos por zona de 2022 permanecem como referência fixa.</p>
+    <div class="modal-foot">
+      <button id="btn-fechar-admin" class="btn-action-secondary" type="button">Fechar</button>
+      <button id="btn-restaurar-dados" class="btn-action-warning" type="button">♻️ Restaurar padrão</button>
+      <button id="btn-aplicar-dados" class="btn-action-primary" type="button">💾 Aplicar dados reais</button>
+    </div>
+  </div>
+</div>
+
+<!-- Botão flutuante: voltar ao topo -->
+<button id="toTop" class="to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+<script>
+
+/* ============================================================
+   CHART.JS — configuração de marca
+   ============================================================ */
+Chart.defaults.font.family = "'Segoe UI',system-ui,sans-serif";
+Chart.defaults.color = '#93a4c0';
+Chart.defaults.borderColor = 'rgba(255,255,255,.08)';   // linhas de grade sobre fundo escuro
+const VERDE='#34d399', AZUL='#7cb2ff', AZULMED='#3b82f6', VERDECLARO='#6ee7b7', AMARELO='#fbbf24', CINZA='#475569', DIM='#334155';
+const CARD_BG='#0f1a2e';   // cor de card p/ bordas de fatias em doughnuts
+const fmt = v => v.toLocaleString('pt-BR');
+const growthPct = d => Math.round((d.meta - d.votos)/d.votos*1000)/10;   // % com 1 casa
+const gapVotos  = d => d.meta - d.votos;
+
+/* ============================================================
+   CAMADA DE DADOS ISOLADA (Passo 3 — Injeção de Dados Reais)
+   DATASET_PADRAO é a ÚNICA fonte de verdade. Para plugar dados
+   reais, use o botão "⚙️ Dados & Config" (cole um JSON com esta
+   mesma estrutura) ou troque por um fetch:
+     const DATASET_PADRAO = await fetch('/api/tre-df').then(r=>r.json());
+   ilustrativo:true => valor a validar com o TRE-DF/QG.
+   ============================================================ */
+const DATASET_PADRAO = {
+  // Votos e eleitorado OFICIAIS — TSE/TRE-DF 2022 (Dep. Federal, nº 4343). Total = 54.557 votos.
+  // Consolidação zona→RA validada no Colab; eleitorado real por zona (Polijetro). Meta 2026 = distribuição proporcional da meta de 85.000 (estratégica).
+  ras: [
+    { nome:'Ceilândia',    votos:14836, eleitores:365555,  penetracao:4.06, meta:23115, categoria:'reduto',   zonas:['Z8','Z16','Z20'], ilustrativo:false },
+    { nome:'Taguatinga',   votos:8567,  eleitores:177178,  penetracao:4.84, meta:13347, categoria:'reduto',   zonas:['Z3','Z19'],       ilustrativo:false },
+    { nome:'Águas Claras', votos:6587,  eleitores:158827,  penetracao:4.15, meta:10263, categoria:'expansao', zonas:['Z15'],            ilustrativo:false },
+    { nome:'Samambaia',    votos:3336,  eleitores:135830,  penetracao:2.46, meta:5197,  categoria:'expansao', zonas:['Z13'],            ilustrativo:false },
+    { nome:'Plano Piloto', votos:2686,  eleitores:176249,  penetracao:1.52, meta:4185,  categoria:'desafio',  zonas:['Z1','Z14'],       ilustrativo:false },
+    { nome:'Outras RAs',   votos:18545, eleitores:1134815, penetracao:1.63, meta:28893, categoria:'expansao', zonas:['Z2','Z4','Z5','Z6','Z9','Z10','Z11','Z17','Z18','Z21'], ilustrativo:false }
+  ],
+  pautas: [
+    { nome:'Educação', sentimento:88, tipo:'positivo', rotulo:'Educação e valorização do professor',
+      alerta:'Pauta de força — reduto do mandato e alta conversão do voto de opinião.',
+      posicao:'Amplificar entregas e a origem de professor; conectar com servidores e concurseiros.',
+      copy:'Professor valorizado é DF que avança. Veja o que levamos para a Comissão de Educação esta semana...' },
+    { nome:'Fundo Constitucional', sentimento:75, tipo:'positivo', rotulo:'Defesa do Fundo Constitucional',
+      alerta:'Histórico de ruído (o voto de 2024 gerou críticas). Exige coerência e transparência.',
+      posicao:'Defender os recursos do DF com dados e explicar cada voto de forma transparente.',
+      copy:'O Fundo Constitucional é do DF e do servidor. Transparência total sobre cada voto que dei...' },
+    { nome:'Fiscalização', sentimento:82, tipo:'positivo', rotulo:'Fiscalização de obras / verbas',
+      alerta:'Alta aprovação — casa com a marca de austeridade pessoal do mandato.',
+      posicao:'Mostrar fiscalização concreta; usar a renúncia a auxílios como prova de coerência.',
+      copy:'Cada real do DF precisa ser fiscalizado. Renunciei a auxílios e cobro o mesmo rigor de todos...' },
+    { nome:'Saúde Pública', sentimento:45, tipo:'critico', rotulo:'Saúde pública no DF',
+      alerta:'Pauta sensível nas RAs de Expansão (Ceilândia/Sol Nascente).',
+      posicao:'Atacar a gestão da saúde sem entrar em pauta ideológica. Foco em fiscalização de hospital e destinação de emendas.',
+      copy:'O dinheiro da saúde do DF existe, o que falta é gestão. Veja o que descobrimos na fiscalização de hoje...' },
+    { nome:'Segurança', sentimento:52, tipo:'critico', rotulo:'Segurança nas RAs',
+      alerta:'Cobrança nas RAs periféricas; mandato sem histórico registrado — construir com cautela.',
+      posicao:'Conectar segurança à prevenção via educação e juventude; evitar promessas sem base.',
+      copy:'Segurança começa com oportunidade: jovem na escola e no curso técnico é menos exposto ao crime...' }
+  ],
+  projecao: { quocienteEstimado:200000, metaCandidato:85000, votosFederacaoRestante:115000 } // 200.000 − 85.000 = 115.000 (corrigido; QE é estimativa estratégica 2026, não oficial)
+};
+
+/* Deriva um objeto keyed por `nome` a partir de um array — mantém a API interna dadosRA['Ceilândia']… */
+function objPorNome(arr){ const o={}; (arr||[]).forEach(it=>{ const c=Object.assign({},it); const k=c.nome; delete c.nome; o[k]=c; }); return o; }
+
+/* Estado VIVO da camada de dados (reatribuível na injeção de dados reais) */
+let dadosRA       = objPorNome(DATASET_PADRAO.ras);
+let dadosPautas   = objPorNome(DATASET_PADRAO.pautas);
+let projecaoAtual = Object.assign({}, DATASET_PADRAO.projecao);
+let raKeys, pautaKeys, VOTOS_DF, META_DF, CRESC_DF, raPrioritaria;
+function recalcAgregados(){
+  raKeys    = Object.keys(dadosRA);
+  pautaKeys = Object.keys(dadosPautas);
+  VOTOS_DF  = raKeys.reduce((s,k)=>s+(dadosRA[k].votos||0),0);   // 54.557 (padrão)
+  META_DF   = raKeys.reduce((s,k)=>s+(dadosRA[k].meta||0),0);    // 85.000 (padrão)
+  CRESC_DF  = VOTOS_DF ? Math.round((META_DF-VOTOS_DF)/VOTOS_DF*1000)/10 : 0; // +55,8%
+  raPrioritaria = raKeys.filter(k=>k!=='Outras RAs').sort((a,b)=>dadosRA[b].meta-dadosRA[a].meta)[0] || '—';
+}
+recalcAgregados();
+
+const catColor = { reduto:VERDE, expansao:AZULMED, desafio:AMARELO };
+const catLabel = { todas:'Todas', reduto:'Reduto', expansao:'Expansão', desafio:'Desafio' };
+const metricMeta = {
+  votos:      { label:'Votos 2022', eixo:v=>fmt(v), tip:v=>fmt(v)+' votos' },
+  meta:       { label:'Meta 2026',  eixo:v=>fmt(v), tip:v=>fmt(v)+' votos (meta)' },
+  penetracao: { label:'Penetração', eixo:v=>v+'%',  tip:v=>v.toLocaleString('pt-BR')+'% dos eleitores' }
+};
+const zonaRAporLabel = { 'Z8':'Ceilândia','Z15':'Águas Claras','Z19':'Taguatinga','Z16':'Ceilândia','Z3':'Taguatinga','Plano Piloto':'Plano Piloto' };
+const donutRAporLabel = { 'Ceilândia':'Ceilândia','Taguatinga':'Taguatinga','Águas Claras':'Águas Claras','Demais zonas':null };
+
+/* Copywriting — 3 ângulos de pauta com gatilhos reais do DF */
+const copyBase = {
+  reduto: { titulo:'Blindar a base', ex:'Guará · Taguatinga',
+    resumo:'Reduto consolidado: defender o voto e ativar a militância com prova de entrega.',
+    angulos:['Prestação de contas do mandato: o que já foi destinado à RA.',
+             'Independência de mandato — votos por princípio, não por conveniência.',
+             'Emendas destinadas às escolas locais (reforma, merenda, estrutura).'] },
+  expansao: { titulo:'Conquistar novos', ex:'Ceilândia · Samambaia',
+    resumo:'Colégio com espaço para crescer: cobrança por serviços e agenda de juventude.',
+    angulos:['Cobrança por infraestrutura escolar e creches na RA.',
+             'Cursos técnicos e oportunidades para os jovens (concursos e mercado).',
+             'Fiscalização do dinheiro público — para onde vai o orçamento local.'] },
+  desafio: { titulo:'Furar a bolha', ex:'Planaltina · Sol Nascente',
+    resumo:'Penetração baixa: construir presença via lideranças e pautas de impacto direto.',
+    angulos:['Presença de lideranças comunitárias e mobilização porta a porta.',
+             'Defesa da saúde pública — UBS, filas e atendimento na RA.',
+             'Comparação de resultados: o que mudou onde o mandato atuou.'] }
+};
+function estrategiaConteudo(ra){
+  const d=dadosRA[ra], g=growthPct(d), b=copyBase[d.categoria];
+  const meta=d.ilustrativo?fmt(d.meta)+'*':fmt(d.meta);
+  return '<h4>'+ra+' — '+b.titulo+' <span class="growth-pos">(+'+g+'%)</span></h4>'+
+    '<p>'+b.resumo+' Meta 2026: <strong>'+meta+' votos</strong> · gap de <strong>+'+fmt(gapVotos(d))+'</strong> · referência: '+b.ex+'.</p>'+
+    b.angulos.map(a=>'<div class="ang"><b>Ângulo:</b> '+a+'</div>').join('');
+}
+
+/* ============================================================
+   ARQUITETURA DE ESTADO
+   ============================================================ */
+const BIState = { selectedRA:null, activeCategory:'todas', selectedMetric:'votos', selectedPauta:null };
+function setState(patch){ Object.assign(BIState, patch); render(); }
+function toggleRA(ra){ if(ra && !dadosRA[ra]) return; setState({ selectedRA: BIState.selectedRA===ra ? null : ra }); }
+
+/* ============================================================
+   GRÁFICOS
+   ============================================================ */
+const chRA = new Chart(document.getElementById('chRA'), {
+  type:'bar',
+  data:{ labels:raKeys, datasets:[{ label:'Votos', data:[], backgroundColor:[], borderRadius:8, maxBarThickness:60 }] },
+  options:{ responsive:true, maintainAspectRatio:false,
+    onClick:(e,els)=>{ if(els.length) toggleRA(raKeys[els[0].index]); },
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>metricMeta[BIState.selectedMetric].tip(c.raw)}} },
+    scales:{ y:{beginAtZero:true, ticks:{callback:v=>metricMeta[BIState.selectedMetric].eixo(v)}}, x:{grid:{display:false}} } }
+});
+const chPen = new Chart(document.getElementById('chPen'), {
+  type:'bar',
+  data:{ labels:['Z8','Z15','Z19','Z16','Z3','Plano Piloto'],
+    datasets:[{ label:'Penetração %', data:[4.99,4.15,4.87,3.36,4.78,1.52], backgroundColor:[], borderRadius:7, maxBarThickness:52 }] },
+  options:{ responsive:true, maintainAspectRatio:false,
+    onClick:(e,els)=>{ if(els.length){ const ra=zonaRAporLabel[chPen.data.labels[els[0].index]]; if(ra) toggleRA(ra); } },
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>c.raw+'% dos eleitores'}} },
+    scales:{ y:{beginAtZero:true, ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } }
+});
+const chReg = new Chart(document.getElementById('chReg'), {
+  type:'doughnut',
+  data:{ labels:['Ceilândia','Taguatinga','Águas Claras','Demais zonas'],
+    datasets:[{ data:[14836,8567,6587,24567], backgroundColor:[], borderWidth:3, borderColor:CARD_BG }] },
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'62%',
+    onClick:(e,els)=>{ if(els.length){ const ra=donutRAporLabel[chReg.data.labels[els[0].index]]; if(ra) toggleRA(ra); } },
+    plugins:{ legend:{position:'bottom', labels:{padding:14, usePointStyle:true}},
+      tooltip:{callbacks:{label:c=>c.label+': '+fmt(c.raw)+' votos ('+(c.raw/54557*100).toFixed(1)+'%)'}} } }
+});
+new Chart(document.getElementById('chGauge'), {
+  type:'doughnut',
+  data:{ datasets:[{ data:[95.73,4.27], backgroundColor:[VERDE,'#22304d'], borderWidth:0 }] },
+  options:{ responsive:true, maintainAspectRatio:false, circumference:180, rotation:270, cutout:'75%',
+    plugins:{ legend:{display:false}, tooltip:{enabled:false} } }
+});
+
+/* ============================================================
+   CONTROLES + MATRIZ DE RAs
+   ============================================================ */
+function buildSeg(container, opts, onPick){
+  container.innerHTML='';
+  opts.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.textContent=o.label; b.dataset.val=o.val;
+    b.addEventListener('click',()=>onPick(o.val)); container.appendChild(b); });
+}
+buildSeg(document.getElementById('metricSeg'),
+  [{val:'votos',label:'Votos'},{val:'meta',label:'Meta 2026'},{val:'penetracao',label:'Penetração'}], v=>setState({selectedMetric:v}));
+buildSeg(document.getElementById('catSeg'),
+  [{val:'todas',label:'Todas'},{val:'reduto',label:'Redutos'},{val:'expansao',label:'Expansão'},{val:'desafio',label:'Desafio'}], v=>setState({activeCategory:v}));
+
+const raFilter=document.getElementById('raFilter');
+function buildRaFilter(){
+  raFilter.innerHTML='';
+  [{val:null,label:'Todas'}, ...raKeys.map(k=>({val:k,label:k}))].forEach(o=>{
+    const b=document.createElement('button'); b.className='ra-btn'; b.type='button'; b.textContent=o.label;
+    b.dataset.val=(o.val===null?'':o.val);
+    b.addEventListener('click',()=>setState({selectedRA:o.val}));
+    raFilter.appendChild(b);
+  });
+}
+buildRaFilter();
+document.getElementById('resetBtn').addEventListener('click',()=>setState({selectedRA:null,activeCategory:'todas',selectedMetric:'votos',selectedPauta:null}));
+
+const raBody=document.getElementById('raBody');
+function buildRaBody(){
+  raBody.innerHTML='';
+  raKeys.forEach(k=>{
+    const d=dadosRA[k], g=growthPct(d), star=d.ilustrativo?'*':'';
+    const tr=document.createElement('tr'); tr.dataset.ra=k;
+    tr.innerHTML='<td><strong>'+k+'</strong></td><td>'+catLabel[d.categoria]+'</td><td>'+fmt(d.votos)+'</td><td>'+fmt(d.meta)+star+'</td><td><span class="growth-pos">+'+g+'%</span></td>';
+    tr.addEventListener('click',()=>toggleRA(k));
+    raBody.appendChild(tr);
+  });
+}
+buildRaBody();
+const zonaBody=document.getElementById('zonaBody');
+[...zonaBody.rows].forEach(tr=>tr.addEventListener('click',()=>toggleRA(tr.dataset.ra)));
+
+/* ============================================================
+   MÓDULO 2 — RADAR DE NARRATIVAS, SENTIMENTO & REJEIÇÃO
+   `dadosPautas` e `pautaKeys` agora vêm de DATASET_PADRAO.pautas
+   (camada de dados isolada no topo — ver Passo 3).
+   ============================================================ */
+const SENT_POS=VERDE, SENT_CRIT='#e07b39';
+
+// Card 1 — termômetro de rejeição (doughnut)
+new Chart(document.getElementById('chRejeicao'), {
+  type:'doughnut',
+  data:{ labels:['Aprovação','Neutro/Desconhece','Rejeição'],
+    datasets:[{ data:[62,23,15], backgroundColor:[VERDE,CINZA,'#ef4444'], borderWidth:3, borderColor:CARD_BG }] },
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'66%',
+    plugins:{ legend:{position:'bottom', labels:{padding:12, usePointStyle:true}},
+      tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}} } }
+});
+
+// Card 2 — pautas quentes (barras horizontais clicáveis)
+const chPautas = new Chart(document.getElementById('chPautas'), {
+  type:'bar',
+  data:{ labels:pautaKeys, datasets:[{ label:'Sentimento favorável %', data:pautaKeys.map(k=>dadosPautas[k].sentimento), backgroundColor:[], borderRadius:7 }] },
+  options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    onClick:(e,els)=>{ if(els.length) togglePauta(pautaKeys[els[0].index]); },
+    plugins:{ legend:{display:false},
+      tooltip:{callbacks:{label:c=>{const d=dadosPautas[c.label]; return d.sentimento+'% '+(d.tipo==='positivo'?'positivo':'crítico/cobrança');}}} },
+    scales:{ x:{beginAtZero:true, max:100, ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}} } }
+});
+
+// Botões de pauta
+const pautaFilter=document.getElementById('pautaFilter');
+function buildPautaFilter(){
+  pautaFilter.innerHTML='';
+  pautaKeys.forEach(k=>{
+    const b=document.createElement('button'); b.className='ra-btn'; b.type='button'; b.textContent=k; b.dataset.val=k;
+    b.addEventListener('click',()=>togglePauta(k));
+    pautaFilter.appendChild(b);
+  });
+}
+buildPautaFilter();
+function togglePauta(pt){ if(pt && !dadosPautas[pt]) return; setState({ selectedPauta: BIState.selectedPauta===pt ? null : pt }); }
+
+const respostaOut=document.getElementById('respostaOut');
+const pautaBadge=document.getElementById('pautaBadge');
+const cardResposta=document.getElementById('cardResposta');
+
+// Cruzamento pauta x RA (Geomarketing)
+function cruzamentoPautaRA(pt){
+  if(!BIState.selectedRA) return '';
+  const d=dadosPautas[pt], ra=BIState.selectedRA, cat=dadosRA[ra].categoria;
+  let msg;
+  if(d.tipo==='critico') msg = (cat==='reduto')
+    ? 'reduto fiel — use a pauta para reforçar entregas e blindar contra a concorrência.'
+    : 'território sensível — priorize presença física, lideranças locais e prova de fiscalização.';
+  else msg = (cat==='reduto')
+    ? 'reduto favorável — amplifique o tema para consolidar o voto.'
+    : 'oportunidade — o tema converte; leve a mensagem com mídia digital segmentada.';
+  return '<div class="ang" style="border-color:var(--azul-med)"><b>🎯 '+pt+' em '+ra+':</b> '+msg+'</div>';
+}
+
+// Render do módulo de narrativas (chamado dentro do render() global)
+function renderNarrativas(){
+  const P=BIState.selectedPauta;
+  chPautas.data.datasets[0].backgroundColor=pautaKeys.map(k=>{
+    const base=dadosPautas[k].tipo==='positivo'?SENT_POS:SENT_CRIT;
+    if(P) return k===P?base:DIM;
+    return base;
+  });
+  chPautas.update();
+  [...pautaFilter.children].forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.val===P)));
+  if(P){ pautaBadge.classList.add('on'); pautaBadge.innerHTML='<span class="pd"></span> Pauta: '+P; cardResposta.classList.add('in-evidence'); }
+  else { pautaBadge.classList.remove('on'); pautaBadge.innerHTML=''; cardResposta.classList.remove('in-evidence'); }
+  if(P){
+    const d=dadosPautas[P], cor=d.tipo==='positivo'?'var(--verde)':'#c0392b';
+    respostaOut.innerHTML=
+      '<h4>'+d.rotulo+' <span style="font-weight:700;color:'+cor+'">('+d.sentimento+'% '+(d.tipo==='positivo'?'positivo':'crítico')+')</span></h4>'+
+      '<div class="ang" style="border-color:#c0392b;background:#fdece9"><b>Alerta de percepção:</b> '+d.alerta+'</div>'+
+      '<div class="ang"><b>Posicionamento estratégico:</b> '+d.posicao+'</div>'+
+      '<div class="ang" style="border-color:var(--verde-claro)"><b>Gatilho de copy (Reels/IG):</b> "'+d.copy+'"</div>'+
+      cruzamentoPautaRA(P);
+  } else {
+    respostaOut.innerHTML='<p>Clique numa pauta quente (card ao lado) para gerar o alerta de percepção, o posicionamento e o gatilho de copy. Com uma RA selecionada no Geomarketing, a resposta é cruzada com o território.</p>';
+  }
+}
+
+/* ============================================================
+   MÓDULO 3 — PROJEÇÃO 2026 & MATRIZ SWOT REATIVA
+   A SWOT é reconstruída a cada render() a partir do BIState:
+     sem filtro  -> SWOT Geral DF
+     RA ativa    -> SWOT territorial (com nuance por categoria)
+     Pauta ativa -> SWOT de discurso (força vs. crítica)
+   O reset global (resetBtn / clearInline) zera o BIState e,
+   por consequência, devolve a matriz ao cenário Geral DF.
+   ============================================================ */
+const swotGeral = {
+  ctx:'Geral DF',
+  s:['Reputação ilibada e marca de austeridade','Forte recall na Educação (voto de opinião)','Independência parlamentar consolidada'],
+  o:['Vácuo na fiscalização da saúde pública nas RAs','Defesa do Fundo Constitucional do DF','Capilaridade da rede de ex-alunos concurseiros'],
+  w:['Menor estrutura orgânica em RAs distantes da área central','Baixa visibilidade midiática frente a pares'],
+  t:['Pulverização do voto de opinião','Avanço de candidaturas assistencialistas','Cenário federal aberto e disputado (8 vagas)']
+};
+function swotPorRA(ra){
+  const d=dadosRA[ra], cat=d.categoria, cresc=growthPct(d), pen=d.penetracao?d.penetracao.toLocaleString('pt-BR')+'%':'—';
+  const s=['Votação crescente frente a 2018 ('+fmt(d.votos)+' votos em 2022)'];
+  const o=['Demanda por escolas técnicas e creches públicas em '+ra];
+  const w=['Baixa presença de comitês físicos ativos em '+ra];
+  const t=['Pressão de cabos eleitorais patrocinados por grupos locais'];
+  if(cat==='reduto'){
+    s.push('Reduto fiel — militância mobilizável e alta conversão');
+    o.push('Converter o voto de legenda da federação PT-PCdoB-PV');
+    t.push('Concorrentes tentando furar a base histórica');
+  } else if(cat==='expansao'){
+    s.push('Penetração em alta ('+pen+') com teto elevado');
+    o.push('Colégio amplo e subexplorado — meta de +'+cresc+'%');
+    t.push('Assistencialismo disputando o eleitor de vulnerabilidade');
+  } else { /* desafio */
+    s.push('Marca de fiscalização abre porta em território cético');
+    o.push('Grande colégio subexplorado — entrar via lideranças locais');
+    w.push('Penetração ainda baixa ('+pen+') — exige investimento de campo');
+    t.push('Voto institucional pulverizado entre muitos nomes');
+  }
+  return { ctx:'RA · '+ra+' ('+catLabel[cat]+')', s,o,w,t };
+}
+function swotPorPauta(pt){
+  const d=dadosPautas[pt];
+  if(d.tipo==='positivo'){
+    return { ctx:'Pauta · '+pt+' (força)',
+      s:['Domínio do tema e alta conversão ('+d.sentimento+'% favorável)','Coerência com a trajetória do mandato'],
+      o:['Amplificar entregas e converter indecisos','Ocupar a bandeira antes dos concorrentes'],
+      w:['Risco de soar repetitivo sem fato novo','Dependência de um único eixo de discurso'],
+      t:['Concorrentes tentando capturar a mesma pauta','Cobrança por prova concreta de entrega'] };
+  }
+  return { ctx:'Pauta · '+pt+' (crítica)',
+    s:['Espaço para se posicionar como fiscalizador independente','Austeridade pessoal dá credibilidade à cobrança'],
+    o:['Vácuo de gestão a explorar ('+d.sentimento+'% — pauta em aberto)','Fiscalização de recursos e emendas como diferencial'],
+    w:['Mandato sem histórico forte no tema — construir com dados','Baixa memória do eleitor associando Veras à pauta'],
+    t:['Exposição a ataque e cobrança direta','Promessa sem base pode gerar frustração'] };
+}
+function currentSwot(){
+  if(BIState.selectedRA){
+    const sw=swotPorRA(BIState.selectedRA);
+    if(BIState.selectedPauta){ sw.o=[...sw.o,'Discurso de '+BIState.selectedPauta+' calibrado ao território']; sw.ctx+=' + '+BIState.selectedPauta; }
+    return sw;
+  }
+  if(BIState.selectedPauta) return swotPorPauta(BIState.selectedPauta);
+  return swotGeral;
+}
+const swotEls={ s:document.getElementById('swotS'), o:document.getElementById('swotO'), w:document.getElementById('swotW'), t:document.getElementById('swotT') };
+const swotContext=document.getElementById('swotContext');
+const swotMode=document.getElementById('swotMode');
+const cardSwotDyn=document.getElementById('cardSwotDyn');
+function renderSwot(){
+  const sw=currentSwot();
+  const fill=(ul,arr)=>{ ul.innerHTML=arr.map(x=>'<li>'+x+'</li>').join(''); };
+  fill(swotEls.s,sw.s); fill(swotEls.o,sw.o); fill(swotEls.w,sw.w); fill(swotEls.t,sw.t);
+  swotContext.innerHTML='Cenário: <strong>'+sw.ctx+'</strong>';
+  const foco=BIState.selectedRA||BIState.selectedPauta;
+  if(foco){ swotMode.classList.add('on'); swotMode.innerHTML='<span class="pd"></span> SWOT: '+foco; cardSwotDyn.classList.add('in-evidence'); }
+  else { swotMode.classList.remove('on'); swotMode.innerHTML=''; cardSwotDyn.classList.remove('in-evidence'); }
+}
+
+/* Radar de perfis concorrentes (ilustrativo) */
+const chConc = new Chart(document.getElementById('chConc'), {
+  type:'radar',
+  data:{ labels:['Plano Piloto','Ceilândia','Samambaia','Planaltina','Voto institucional','Base social'],
+    datasets:[
+      { label:'Servidor/Plano Piloto',      data:[9,3,2,2,8,3], borderColor:AZULMED, backgroundColor:'rgba(30,90,138,.15)', borderWidth:2, pointRadius:2 },
+      { label:'Religioso/Conservador',      data:[3,7,8,8,4,6], borderColor:AMARELO, backgroundColor:'rgba(246,196,69,.20)', borderWidth:2, pointRadius:2 },
+      { label:'Máquina/Assistencialista',   data:[2,6,7,9,3,9], borderColor:'#c0392b', backgroundColor:'rgba(192,57,43,.15)', borderWidth:2, pointRadius:2 },
+      { label:'Prof. Veras (referência)',   data:[4,9,5,3,7,5], borderColor:VERDE, backgroundColor:'rgba(14,138,61,.18)', borderWidth:2, pointRadius:2, borderDash:[5,3] }
+    ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'bottom', labels:{padding:9, usePointStyle:true, boxWidth:8, font:{size:10}}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw+'/10*'}} },
+    scales:{ r:{ suggestedMin:0, suggestedMax:10, ticks:{display:false, stepSize:2}, grid:{color:'rgba(255,255,255,.1)'}, angleLines:{color:'rgba(255,255,255,.1)'}, pointLabels:{font:{size:10}, color:'#93a4c0'} } } }
+});
+const compRead=document.getElementById('compRead');
+const compMap={
+  'Ceilândia':'Disputa com o perfil <strong>religioso/conservador</strong> — reforce fiscalização e a origem local (30 anos de base).',
+  'Taguatinga':'Base própria forte; risco menor — proteja contra a migração do voto institucional ao <strong>servidor/Plano Piloto</strong>.',
+  'Águas Claras':'Classe média volátil — concorrência do <strong>servidor/Plano Piloto</strong>; invista em mídia digital segmentada.',
+  'Samambaia':'Pressão do <strong>religioso/conservador</strong> e do <strong>assistencialismo</strong> — presença física e lideranças locais.',
+  'Plano Piloto':'Terreno do <strong>servidor/Plano Piloto</strong> — dispute o voto de opinião institucional com pauta de educação.',
+  'Outras RAs':'Mosaico de perfis — priorize onde a marca de fiscalização tem tração.'
+};
+function renderComp(){
+  const RA=BIState.selectedRA;
+  compRead.innerHTML = RA
+    ? ('📍 <strong>'+RA+':</strong> '+(compMap[RA]||'Leitura competitiva territorial.'))
+    : 'Leitura geral: o voto de opinião de Veras compete sobretudo com o perfil <strong>servidor/institucional</strong>; nas periferias, atenção ao <strong>assistencialismo</strong> e ao voto <strong>conservador</strong>.';
+}
+
+/* ============================================================
+   RENDER — fonte única de verdade
+   ============================================================ */
+const raReadout=document.getElementById('raReadout');
+const filterStatus=document.getElementById('filterStatus');
+const copyOut=document.getElementById('copyOut');
+const focusBadge=document.getElementById('focusBadge');
+const evidenceCards=['kpi1','kpi2','kpi3','kpi4','biControls','cardPen','cardReg','raMatrix','copyCard'];
+const passaCategoria = k => BIState.activeCategory==='todas' || dadosRA[k].categoria===BIState.activeCategory;
+function corRA(k){
+  if(!passaCategoria(k)) return DIM;
+  if(BIState.selectedRA) return k===BIState.selectedRA ? catColor[dadosRA[k].categoria] : DIM;
+  return catColor[dadosRA[k].categoria];
+}
+function syncSeg(id,val){ [...document.getElementById(id).children].forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.val===val))); }
+function setKpi(n,num,lbl,tag){
+  document.getElementById('kpi'+n+'Num').textContent=num;
+  document.getElementById('kpi'+n+'Lbl').textContent=lbl;
+  document.getElementById('kpi'+n+'Tag').textContent=tag;
+  document.getElementById('kpi'+n).setAttribute('aria-label', lbl+': '+num);
+}
+function marcaLinhas(tbody){
+  [...tbody.rows].forEach(tr=>{
+    const ra=tr.dataset.ra;
+    const on = BIState.selectedRA && ra===BIState.selectedRA;
+    const dim = (BIState.selectedRA && ra!==BIState.selectedRA) || (BIState.activeCategory!=='todas' && dadosRA[ra] && dadosRA[ra].categoria!==BIState.activeCategory);
+    tr.classList.toggle('table-row-active', !!on);
+    tr.classList.toggle('dimmed', !!dim && !on);
+  });
+}
+function render(){
+  const M=BIState.selectedMetric, RA=BIState.selectedRA;
+
+  /* Gráficos */
+  chRA.data.datasets[0].label=metricMeta[M].label;
+  chRA.data.datasets[0].data=raKeys.map(k=>dadosRA[k][M]);
+  chRA.data.datasets[0].backgroundColor=raKeys.map(corRA);
+  chRA.update();
+  chPen.data.datasets[0].backgroundColor=chPen.data.labels.map(lbl=>{
+    const ra=zonaRAporLabel[lbl];
+    if(RA) return ra===RA ? VERDE : DIM;
+    if(BIState.activeCategory!=='todas') return (dadosRA[ra]&&dadosRA[ra].categoria===BIState.activeCategory)?catColor[dadosRA[ra].categoria]:DIM;
+    return lbl==='Plano Piloto'?AMARELO:AZUL;
+  });
+  chPen.update();
+  chReg.data.datasets[0].backgroundColor=chReg.data.labels.map((lbl,i)=>{
+    const base=[VERDE,AZULMED,VERDECLARO,CINZA][i]; const ra=donutRAporLabel[lbl];
+    if(RA) return ra===RA ? base : base+'33';
+    if(BIState.activeCategory!=='todas') return (ra&&dadosRA[ra]&&dadosRA[ra].categoria===BIState.activeCategory)?base:base+'33';
+    return base;
+  });
+  chReg.update();
+
+  /* Tabelas */
+  marcaLinhas(zonaBody); marcaLinhas(raBody);
+
+  /* KPIs dinâmicos — Geral vs. RA */
+  if(RA){
+    const d=dadosRA[RA], star=d.ilustrativo?'*':'';
+    setKpi(1, fmt(d.votos),              'Votos 2022 · '+RA,        d.penetracao?('penetração '+d.penetracao.toLocaleString('pt-BR')+'%'):'base atual');
+    setKpi(2, fmt(d.meta)+star,          'Meta 2026 · '+RA,         catLabel[d.categoria]);
+    setKpi(3, '+'+fmt(gapVotos(d)),      'Gap de votos faltantes',  'para bater a meta');
+    setKpi(4, '+'+growthPct(d)+'%',      'Crescimento na RA',       '2022 → 2026');
+  } else {
+    setKpi(1, fmt(VOTOS_DF),  'Votação total 2022',            '3,39% do DF · eleito');
+    setKpi(2, fmt(META_DF),   'Meta total DF 2026',            'soma das metas por RA');
+    setKpi(3, '+'+CRESC_DF.toLocaleString('pt-BR')+'%', 'Crescimento médio necessário', '2022 → 2026');
+    setKpi(4, raPrioritaria,  'RA prioritária de expansão',    'maior meta absoluta');
+  }
+
+  /* Modo evidência: cards de gráfico + KPIs + copy */
+  evidenceCards.forEach(id=>document.getElementById(id).classList.toggle('in-evidence', !!RA));
+
+  /* Badge de foco pulsante */
+  if(RA){ focusBadge.classList.add('on'); focusBadge.innerHTML='<span class="pd"></span> Foco: '+RA; }
+  else  { focusBadge.classList.remove('on'); focusBadge.innerHTML=''; }
+
+  /* Readout */
+  if(RA){
+    const d=dadosRA[RA];
+    raReadout.innerHTML=
+      '<div class="r"><div class="rv">'+fmt(d.votos)+'</div><div class="rl">Votos 2022</div></div>'+
+      '<div class="r"><div class="rv">'+fmt(d.meta)+'</div><div class="rl">Meta 2026</div></div>'+
+      '<div class="r"><div class="rv growth-pos">+'+fmt(gapVotos(d))+'</div><div class="rl">Gap de votos</div></div>'+
+      '<div class="r"><div class="rv growth-pos">+'+growthPct(d)+'%</div><div class="rl">Crescimento</div></div>'+
+      '<div class="r"><div class="rv">'+catLabel[d.categoria]+'</div><div class="rl">Categoria</div></div>';
+  } else {
+    raReadout.innerHTML=
+      '<div class="r"><div class="rv">'+fmt(VOTOS_DF)+'</div><div class="rl">Votos totais (DF)</div></div>'+
+      '<div class="r"><div class="rv">'+fmt(META_DF)+'</div><div class="rl">Meta 2026 (total)</div></div>'+
+      '<div class="r"><div class="rv growth-pos">+'+CRESC_DF.toLocaleString('pt-BR')+'%</div><div class="rl">Crescimento médio</div></div>'+
+      '<div class="r"><div class="rv">'+raKeys.length+'</div><div class="rl">RAs mapeadas</div></div>';
+  }
+
+  /* Copywriting */
+  copyOut.innerHTML = RA ? estrategiaConteudo(RA)
+    : '<p>Selecione uma Região Administrativa (na tabela, no gráfico ou nos botões) para gerar a estratégia de conteúdo tática daquele território.</p>';
+
+  /* Módulo de narrativas (sentimento/rejeição/resposta) */
+  renderNarrativas();
+
+  /* Módulo 3 — SWOT reativa + radar de concorrentes */
+  renderSwot();
+  renderComp();
+
+  /* Controles + status */
+  syncSeg('metricSeg', BIState.selectedMetric);
+  syncSeg('catSeg', BIState.activeCategory);
+  [...raFilter.children].forEach(b=>{ const v=b.dataset.val||null; b.setAttribute('aria-pressed', String(v===RA)); });
+  const parts=[];
+  if(RA) parts.push('RA: <strong>'+RA+'</strong>');
+  if(BIState.activeCategory!=='todas') parts.push('Estratégia: <strong>'+catLabel[BIState.activeCategory]+'</strong>');
+  if(BIState.selectedMetric!=='votos') parts.push('Métrica: <strong>'+metricMeta[BIState.selectedMetric].label+'</strong>');
+  if(parts.length){
+    filterStatus.classList.add('on');
+    filterStatus.innerHTML='<span>🔎 Filtro cruzado ativo — '+parts.join(' · ')+'</span><button class="clear" type="button" id="clearInline">Limpar</button>';
+    document.getElementById('clearInline').addEventListener('click',()=>setState({selectedRA:null,activeCategory:'todas',selectedMetric:'votos',selectedPauta:null}));
+  } else { filterStatus.classList.remove('on'); filterStatus.innerHTML=''; }
+}
+
+/* ============================================================
+   GERADOR DE BRIEFINGS DE MÍDIA & CAMPO — 1 CLIQUE
+   Compila o BIState (RA / categoria / pauta + SWOT reativa)
+   numa mensagem formatada para WhatsApp (*negrito*, _itálico_).
+   ============================================================ */
+const HR = '━━━━━━━━━━━━━━━━━━━━';
+function generateBriefingText(){
+  const RA=BIState.selectedRA, PT=BIState.selectedPauta;
+  const L=[];
+  if(!RA && !PT){
+    /* ---- Estratégia Geral DF ---- */
+    L.push('📢 *BRIEFING TÁTICO — ESTRATÉGIA GERAL DF*');
+    L.push(HR);
+    L.push('🎯 *Meta 2026:* '+fmt(META_DF)+' votos');
+    L.push('🗳️ *Base 2022:* '+fmt(VOTOS_DF)+' votos (3,39% do DF · eleito)');
+    L.push('📈 *Crescimento necessário:* +'+CRESC_DF.toLocaleString('pt-BR')+'%');
+    L.push('📍 *RA prioritária de expansão:* '+raPrioritaria);
+    L.push('');
+    L.push('*🚩 Principais bandeiras:*');
+    L.push('• Educação pública e valorização do professor');
+    L.push('• Fiscalização e austeridade (renúncia a auxílios)');
+    L.push('• Defesa do Fundo Constitucional do DF');
+    L.push('');
+    L.push('*🧭 Resumo SWOT (DF):*');
+    L.push('🟢 Força: '+swotGeral.s[0]);
+    L.push('🟡 Oportunidade: '+swotGeral.o[0]);
+    L.push('🟧 Fraqueza: '+swotGeral.w[0]);
+    L.push('🔴 Ameaça: '+swotGeral.t[0]);
+  } else {
+    /* ---- Briefing de campo com RA e/ou Pauta ---- */
+    L.push('📢 *BRIEFING TÁTICO DE CAMPO*');
+    L.push(HR);
+    if(RA){
+      const d=dadosRA[RA], star=d.ilustrativo?'*':'';
+      L.push('📍 *Região:* '+RA);
+      L.push('🏷️ *Categoria:* '+catLabel[d.categoria]);
+      L.push('🗳️ *Votos 2022:* '+fmt(d.votos));
+      L.push('🎯 *Meta 2026:* '+fmt(d.meta)+star+' votos');
+      L.push('📊 *Gap a conquistar:* +'+fmt(gapVotos(d))+' votos (+'+growthPct(d)+'%)');
+      L.push('');
+    }
+    if(PT){
+      const p=dadosPautas[PT];
+      L.push('🔥 *Pauta ativa:* '+p.rotulo+' ('+p.sentimento+'% '+(p.tipo==='positivo'?'favorável':'crítico/cobrança')+')');
+      L.push('⚠️ *Alerta de percepção:* '+p.alerta);
+      L.push('🎙️ *Posicionamento recomendado:* '+p.posicao);
+      L.push('✍️ *Sugestão de copy (Reels/IG):*');
+      L.push('"'+p.copy+'"');
+      L.push('');
+    }
+    const sw=currentSwot();
+    L.push('*🧭 Ponto de atenção (SWOT):*');
+    L.push('🔴 Ameaça: '+sw.t[0]);
+    L.push('🟢 Força a explorar: '+sw.s[0]);
+    if(RA && PT){
+      L.push('');
+      L.push('🎯 *Cruzamento território × pauta:* leve a mensagem de '+PT+' calibrada ao perfil de '+RA+' ('+catLabel[dadosRA[RA].categoria]+').');
+    }
+  }
+  L.push(HR);
+  L.push('_QG Reginaldo Veras · gerado em '+new Date().toLocaleString('pt-BR')+'_');
+  L.push('_Dados marcados com * são ilustrativos/metas._');
+  return L.join('\n');
+}
+
+/* Modal — abertura, fechamento e cópia */
+const modalBriefing=document.getElementById('modal-briefing');
+const briefingBox=document.getElementById('briefingBox');
+const btnCopiar=document.getElementById('btn-copiar-briefing');
+function abrirBriefing(){
+  briefingBox.textContent=generateBriefingText();
+  modalBriefing.style.display='flex';
+}
+function fecharBriefing(){ modalBriefing.style.display='none'; }
+document.getElementById('btn-gerar-briefing').addEventListener('click',abrirBriefing);
+document.getElementById('btn-fechar-modal').addEventListener('click',fecharBriefing);
+modalBriefing.addEventListener('click',e=>{ if(e.target===modalBriefing) fecharBriefing(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modalBriefing.style.display==='flex') fecharBriefing(); });
+
+let copiaTimer=null;
+function copiarBriefing(){
+  const texto=briefingBox.textContent;
+  const sucesso=()=>{
+    btnCopiar.textContent='✅ Copiado com Sucesso!';
+    btnCopiar.classList.add('copied');
+    clearTimeout(copiaTimer);
+    copiaTimer=setTimeout(()=>{ btnCopiar.textContent='📋 Copiar para WhatsApp'; btnCopiar.classList.remove('copied'); },2000);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(sucesso).catch(()=>fallbackCopy(texto,sucesso));
+  } else {
+    fallbackCopy(texto,sucesso);
+  }
+}
+function fallbackCopy(texto,cb){
+  const ta=document.createElement('textarea');
+  ta.value=texto; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(err){ /* silencioso */ }
+  document.body.removeChild(ta);
+}
+btnCopiar.addEventListener('click',copiarBriefing);
+
+/* ============================================================
+   PASSO 3 — INJEÇÃO DE DADOS REAIS & CONFIGURAÇÃO
+   Reconstrói a camada analítica a partir de um dataset (mesma
+   forma de DATASET_PADRAO) sem recarregar a página.
+   ============================================================ */
+/* Card de Projeção (Quociente Eleitoral) — data-driven a partir de projecaoAtual */
+const qeEls = {
+  quoc:document.getElementById('qeQuoc'), meta:document.getElementById('qeMeta'),
+  contrib:document.getElementById('qeContrib'), rest:document.getElementById('qeRest'),
+  barV:document.getElementById('qeBarVeras'), barN:document.getElementById('qeBarNom'),
+  scale:document.getElementById('qeScale'), legV:document.getElementById('qeLegVeras'), legN:document.getElementById('qeLegNom')
+};
+function renderProjecao(){
+  const p=projecaoAtual;
+  const contrib = p.quocienteEstimado ? Math.round(p.metaCandidato/p.quocienteEstimado*1000)/10 : 0;
+  const nom = Math.round((100-contrib)*10)/10;
+  qeEls.quoc.textContent='~'+fmt(p.quocienteEstimado)+'*';
+  qeEls.meta.textContent=fmt(p.metaCandidato);
+  qeEls.contrib.textContent=contrib.toLocaleString('pt-BR')+'%';
+  qeEls.rest.textContent='~'+fmt(p.votosFederacaoRestante)+'*';
+  qeEls.barV.style.width=contrib+'%'; qeEls.barV.textContent='Veras '+contrib.toLocaleString('pt-BR')+'%';
+  qeEls.barN.style.width=nom+'%';    qeEls.barN.textContent='Nominata '+nom.toLocaleString('pt-BR')+'%';
+  qeEls.scale.textContent='1º Quociente da Federação ≈ '+fmt(p.quocienteEstimado);
+  qeEls.legV.textContent='Prof. Veras — '+fmt(p.metaCandidato)+' votos';
+  qeEls.legN.textContent='Demais da federação — '+fmt(p.votosFederacaoRestante);
+}
+
+/* Reconstrói o dataset atual (formato DATASET_PADRAO) a partir do estado vivo */
+function datasetAtual(){
+  return {
+    ras: raKeys.map(k=>Object.assign({nome:k}, dadosRA[k])),
+    pautas: pautaKeys.map(k=>Object.assign({nome:k}, dadosPautas[k])),
+    projecao: Object.assign({}, projecaoAtual)
+  };
+}
+/* Validação defensiva do JSON injetado — retorna string de erro ou null */
+function validarDataset(ds){
+  if(!ds || typeof ds!=='object') return 'Estrutura raiz inválida.';
+  if(!Array.isArray(ds.ras) || !ds.ras.length) return 'Campo "ras" deve ser um array não-vazio.';
+  if(!Array.isArray(ds.pautas) || !ds.pautas.length) return 'Campo "pautas" deve ser um array não-vazio.';
+  const cats=['reduto','expansao','desafio'], tipos=['positivo','critico'];
+  for(const r of ds.ras){
+    if(!r.nome) return 'Há uma RA sem "nome".';
+    if(typeof r.votos!=='number' || typeof r.meta!=='number') return 'RA "'+(r.nome||'?')+'": votos e meta devem ser números.';
+    if(!cats.includes(r.categoria)) return 'RA "'+r.nome+'": categoria deve ser reduto/expansao/desafio.';
+  }
+  for(const p of ds.pautas){
+    if(!p.nome) return 'Há uma pauta sem "nome".';
+    if(typeof p.sentimento!=='number') return 'Pauta "'+(p.nome||'?')+'": sentimento deve ser número.';
+    if(!tipos.includes(p.tipo)) return 'Pauta "'+p.nome+'": tipo deve ser positivo/critico.';
+  }
+  if(!ds.projecao || typeof ds.projecao.quocienteEstimado!=='number' || typeof ds.projecao.metaCandidato!=='number' || typeof ds.projecao.votosFederacaoRestante!=='number')
+    return 'Campo "projecao" exige quocienteEstimado, metaCandidato e votosFederacaoRestante numéricos.';
+  return null;
+}
+/* Aplica um dataset validado: reatribui a camada de dados e repinta tudo */
+function aplicarDataset(ds){
+  dadosRA       = objPorNome(ds.ras);
+  dadosPautas   = objPorNome(ds.pautas);
+  projecaoAtual = Object.assign({quocienteEstimado:0,metaCandidato:0,votosFederacaoRestante:0}, ds.projecao);
+  recalcAgregados();
+  // zera seleção para evitar referências órfãs a RAs/pautas removidas
+  Object.assign(BIState, { selectedRA:null, selectedPauta:null, activeCategory:'todas', selectedMetric:'votos' });
+  // reconstrói o DOM dinâmico
+  buildRaFilter(); buildRaBody(); buildPautaFilter();
+  // atualiza os gráficos orientados a dados
+  chRA.data.labels = raKeys;
+  chPautas.data.labels = pautaKeys;
+  chPautas.data.datasets[0].data = pautaKeys.map(k=>dadosPautas[k].sentimento);
+  renderProjecao();
+  render();
+}
+
+/* Modal admin — abrir, fechar, aplicar, restaurar */
+const modalAdmin=document.getElementById('modal-admin');
+const adminJson=document.getElementById('adminJson');
+const adminStatus=document.getElementById('adminStatus');
+function adminMsg(txt,cls){ adminStatus.textContent=txt; adminStatus.className='admin-status '+(cls||''); }
+function abrirAdmin(){ adminJson.value=JSON.stringify(datasetAtual(),null,2); adminMsg('',''); modalAdmin.style.display='flex'; }
+function fecharAdmin(){ modalAdmin.style.display='none'; }
+function aplicarAdmin(){
+  let ds; try{ ds=JSON.parse(adminJson.value); }catch(e){ return adminMsg('❌ JSON inválido: '+e.message,'err'); }
+  const erro=validarDataset(ds); if(erro) return adminMsg('❌ '+erro,'err');
+  aplicarDataset(ds);
+  adminMsg('✅ Dados aplicados: '+ds.ras.length+' RAs e '+ds.pautas.length+' pautas · meta '+fmt(META_DF)+' votos.','ok');
+}
+function restaurarPadrao(){
+  aplicarDataset(JSON.parse(JSON.stringify(DATASET_PADRAO)));
+  adminJson.value=JSON.stringify(datasetAtual(),null,2);
+  adminMsg('♻️ Dataset padrão restaurado.','ok');
+}
+document.getElementById('btn-admin-dados').addEventListener('click',abrirAdmin);
+document.getElementById('btn-fechar-admin').addEventListener('click',fecharAdmin);
+document.getElementById('btn-aplicar-dados').addEventListener('click',aplicarAdmin);
+document.getElementById('btn-restaurar-dados').addEventListener('click',restaurarPadrao);
+modalAdmin.addEventListener('click',e=>{ if(e.target===modalAdmin) fecharAdmin(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modalAdmin.style.display==='flex') fecharAdmin(); });
+
+/* Botão "voltar ao topo" — aparece após rolar e sobe com rolagem suave */
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{ toTop.classList.toggle('show', window.scrollY>420); }, {passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============================================================
+   INFO TOOLTIPS / POPOVERS — acessíveis (clique, teclado, ARIA)
+   Constrói o balão a partir dos data-* de cada .info-btn.
+   ============================================================ */
+(function(){
+  const btns=[...document.querySelectorAll('.info-btn')];
+  function closeAll(except){
+    document.querySelectorAll('.tooltip-popover.open').forEach(p=>{
+      if(p===except) return;
+      p.classList.remove('open','edge-left','edge-right');
+      const b=p.parentNode.querySelector('.info-btn');
+      if(b){ b.classList.remove('active'); b.setAttribute('aria-expanded','false'); }
+    });
+  }
+  btns.forEach((btn,i)=>{
+    btn.type='button';
+    const title=btn.dataset.tipTitle||'', tip=btn.dataset.tip||'', qg=btn.dataset.tipQg||'';
+    const wrap=document.createElement('span'); wrap.className='info-wrap';
+    btn.parentNode.insertBefore(wrap,btn); wrap.appendChild(btn);
+    const pop=document.createElement('span'); pop.className='tooltip-popover'; pop.id='tip'+i; pop.setAttribute('role','tooltip');
+    pop.innerHTML=(title?'<strong>'+title+'</strong>':'')+tip+(qg?'<span class="tip-qg">💡 '+qg+'</span>':'');
+    wrap.appendChild(pop);
+    btn.setAttribute('aria-label','Ajuda: '+(title||'informação'));
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-controls',pop.id);
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const isOpen=pop.classList.contains('open');
+      closeAll();
+      if(!isOpen){
+        pop.classList.add('open'); btn.classList.add('active'); btn.setAttribute('aria-expanded','true');
+        pop.classList.remove('edge-left','edge-right');
+        const r=pop.getBoundingClientRect();
+        if(r.right>window.innerWidth-8) pop.classList.add('edge-right');
+        else if(r.left<8) pop.classList.add('edge-left');
+      }
+    });
+  });
+  document.addEventListener('click',()=>closeAll());
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAll(); });
+})();
+
+/* Primeira pintura */
+renderProjecao();
+render();
+
+</script>
+</body>
+</html>
