@@ -351,6 +351,8 @@
     .hero h1{font-size:32px}
     .hero-grid{flex-direction:column;align-items:center;text-align:center}
     .hero-quote{margin-left:auto;margin-right:auto}
+    /* foto centralizada no mobile (sobrepoe o align-self:flex-end do desktop) */
+    .hero-photo{align-self:center;width:100%;display:flex;justify-content:center}
     .hero-photo img{height:260px}
     /* nav vira barra rolável (sem sumir) */
     .topnav .wrap{gap:10px}
@@ -592,6 +594,77 @@
   }
   @media(max-width:620px){ .topnav .wrap{height:56px} }
   @media(max-width:460px){ .brand-mini{font-size:14px} }
+
+  /* garante centralizacao da foto tambem apos o override (precedencia mobile) */
+  @media(max-width:880px){
+    .hero-photo{align-self:center;width:100%;display:flex;justify-content:center}
+  }
+
+  /* =========================================================
+     REFINAMENTO PARA APRESENTACAO — camada aditiva (nao altera JS)
+     Halo na foto, entrada suave, hover premium e revelacao ao rolar.
+     ========================================================= */
+
+  /* Hero: halo luminoso + sombra de base sob a foto */
+  .hero-photo{position:relative;z-index:1}
+  .hero-photo::before{
+    content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    width:440px;height:440px;max-width:118%;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,rgba(52,211,153,.32),rgba(59,130,246,.16) 45%,transparent 68%);
+    filter:blur(6px);pointer-events:none;
+  }
+  .hero-photo::after{
+    content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+    width:230px;height:32px;border-radius:50%;z-index:-1;
+    background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);
+    filter:blur(3px);pointer-events:none;
+  }
+  .hero-photo img{filter:drop-shadow(0 20px 34px rgba(0,0,0,.45)) drop-shadow(0 0 2px rgba(110,231,183,.45))}
+
+  /* Entrada suave do hero */
+  @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes heroPhotoIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+  .hero-text{animation:heroUp .7s cubic-bezier(.22,.61,.36,1) both}
+  .hero-photo{animation:heroPhotoIn .9s cubic-bezier(.22,.61,.36,1) .08s both}
+
+  /* KPIs — acento gradiente e brilho no hover */
+  .kpi{position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+    background:linear-gradient(135deg,rgba(52,211,153,.07),transparent 55%);opacity:0;transition:.25s}
+  .kpi:hover::after{opacity:1}
+  .kpi:hover{box-shadow:var(--sombra-hover),0 0 0 1px rgba(52,211,153,.28)}
+
+  /* Cards — realce sutil no hover */
+  .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--sombra-hover);border-color:rgba(52,211,153,.35)}
+
+  /* Marcador da secao com brilho */
+  .sec-head .mark{box-shadow:0 0 14px rgba(52,211,153,.55)}
+  .sec-head.blue .mark{box-shadow:0 0 14px rgba(59,130,246,.55)}
+
+  /* Revelacao ao rolar (a classe .reveal so e aplicada via JS;
+     sem JS o conteudo permanece 100% visivel) */
+  .reveal{opacity:0;transform:translateY(20px);
+    transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+  .reveal.is-visible{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    .hero-text,.hero-photo{animation:none!important}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  }
+
+  /* Aviso de dados ilustrativos — faixa destacada e explicita */
+  .disclaimer-bar{
+    display:flex;gap:14px;align-items:flex-start;
+    margin:22px 0 4px;padding:15px 20px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(251,191,36,.05));
+    border:1px solid rgba(251,191,36,.5);
+    box-shadow:0 10px 28px rgba(0,0,0,.38);
+  }
+  .disclaimer-bar .dz-ic{font-size:22px;line-height:1.25;flex-shrink:0}
+  .disclaimer-bar p{margin:0;font-size:14px;color:#fde6b8;line-height:1.55}
+  .disclaimer-bar strong{color:#fde68a;font-weight:800;letter-spacing:.2px}
+  @media(max-width:620px){ .disclaimer-bar{padding:13px 15px;font-size:13px} .disclaimer-bar p{font-size:13px} }
   </style>
 </head>
 <body>
@@ -647,6 +720,22 @@
     <li class="kpi" id="kpi4" role="figure"><div class="num" id="kpi4Num"></div><div class="lbl" id="kpi4Lbl"></div><div class="tag" id="kpi4Tag"></div></li>
   </ul>
 </nav>
+
+<!-- ============================================================
+     AVISO — DADOS ILUSTRATIVOS (explícito e visível)
+     ============================================================ -->
+<div class="wrap">
+  <aside class="disclaimer-bar" role="note" aria-label="Aviso sobre a natureza dos dados">
+    <span class="dz-ic" aria-hidden="true">⚠️</span>
+    <p>
+      <strong>ATENÇÃO — PAINEL DEMONSTRATIVO.</strong>
+      Os valores de <strong>sentimento, rejeição, metas de votos, projeções eleitorais e matriz SWOT são ILUSTRATIVOS</strong>,
+      exibidos apenas para demonstrar a ferramenta. Somente a <strong>votação por zona de 2022</strong> e o
+      <strong>eleitorado apto de 2026</strong> são dados oficiais (TSE/TRE-DF). Números marcados com <strong>*</strong> devem ser
+      calibrados com pesquisa/QG antes de qualquer uso público.
+    </p>
+  </aside>
+</div>
 
 <!-- ============================================================
      MAIN — CORPO ANALÍTICO
@@ -1003,6 +1092,7 @@
 <footer>
   <div class="wrap">
     <p class="brand">Prof. Reginaldo Veras · DF</p>
+    <p class="fnote" style="color:#fde6b8;font-weight:600"><strong>Aviso:</strong> painel demonstrativo — dados de sentimento, rejeição, metas, projeções e SWOT são <strong>ilustrativos (*)</strong>. Apenas a votação por zona de 2022 e o eleitorado de 2026 são oficiais (TSE/TRE-DF).</p>
     <p class="fnote">Painel analítico produzido a partir do editorial "Reginaldo Veras — Um Deputado Comprometido com Educação e Servidores Públicos do DF".</p>
     <p class="srcs"><strong>Fontes oficiais:</strong> TSE/TRE-DF · Resultados 2022 (votação nominal por zona — 54.557 votos) · <a href="https://www.tre-df.jus.br/comunicacao/noticias/2026/Julho/distrito-federal-ultrapassa-2-56-milhoes-de-eleitores-e-registra-94-4-do-eleitorado-apto-com-biometria-1" style="color:#cfe3d6">TRE-DF · Estatística do eleitorado (20/07/2026)</a> · Portal da Câmara dos Deputados · Câmara Legislativa do DF · Polijetro (mapa de votos/eleitorado por seção). <strong>Imprensa/análises:</strong> Metrópoles · Correio Braziliense · Jornal de Brasília · Poder360 · Paraná Pesquisas (Reg. TSE DF-01326/2026). · Créditos: QG de Campanha · Atualizado em 22/07/2026.</p>
   </div>
@@ -1803,6 +1893,25 @@ toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 renderProjecao();
 render();
 
+</script>
+
+<!-- Revelacao suave ao rolar (aditivo, seguro: sem JS o conteudo fica visivel) -->
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.sec-head, .card, .kpi'));
+  if(!els.length) return;
+  els.forEach(function(el){ el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { rootMargin:'0px 0px -8% 0px', threshold:0.08 });
+  els.forEach(function(el){ io.observe(el); });
+  // Fallback de seguranca: garante visibilidade apos 1.6s
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('is-visible'); }); }, 1600);
+})();
 </script>
 </body>
 </html>
